@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.frogicornz/mcp",
+  "title": "Frogicornz UI kit",
+  "description": "Look up Frogicornz React + Tailwind and React Native components, props, examples and design rules.",
+  "version": "0.1.0",
+  "websiteUrl": "https://frogicornz.com/mcp/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@frogicornz/mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "FROGICORNZ_KIT_DIR", "description": "Optional: folder where you unzipped the Frogicornz kit, so agents can read component source", "isRequired": false }
+      ]
+    }
+  ]
+}
