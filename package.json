@@ -1,6 +1,6 @@
 {
   "name": "@frogicornz/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for the Frogicornz UI kit: lets Claude Code, Cursor and other AI agents look up components, props, examples and design rules.",
   "type": "module",
   "bin": {
@@ -12,7 +12,7 @@
     "README.md",
     "LICENSE"
   ],
-  "mcpName": "com.frogicornz/mcp",
+  "mcpName": "io.github.frogicornz/mcp",
   "scripts": {
     "build": "node scripts/build-catalog.mjs",
     "test": "node scripts/test.mjs"
@@ -39,6 +39,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/frogicornz/mcp.git"
+    "url": "git+https://github.io.github.frogicornz/mcp.git"
   }
 }
