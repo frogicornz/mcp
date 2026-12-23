@@ -1,0 +1,40 @@
+// End-to-end test: start the server over stdio with the official MCP client and call every tool.
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { existsSync } from "node:fs";
+const here = dirname(fileURLToPath(import.meta.url));
+const transport = new StdioClientTransport({ command: "node", args: [join(here, "..", "src", "server.mjs")], env: { ...process.env, FROGICORNZ_KIT_DIR: join(here, "..", "..", "..") } });
+const client = new Client({ name: "test", version: "1.0.0" });
+await client.connect(transport);
+const fails = [];
+const check = (label, cond, extra = "") => { console.log(`${cond ? "PASS" : "FAIL"} ${label}${extra ? " — " + extra : ""}`); if (!cond) fails.push(label); };
+const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text;
+const tools = (await client.listTools()).tools;
+check("5 tools listed", tools.length === 5, tools.map((t) => t.name).join(", "));
+check("server instructions present", (client.getInstructions() ?? "").includes("get_design_rules"));
+const list = await call("list_components");
+check("list_components returns 60+", /^6\d components/.test(list), list.split("\n")[0]);
+const nat = await call("list_components", { platform: "native", category: "navigation" });
+check("native navigation filter", nat.includes("TabBar") && !nat.includes("Sidebar"), nat.split("\n")[0]);
+for (const [q, want] of [["invoice with tax", "LineItems"], ["sortable table with bulk actions", "DataTable"], ["login form", "AuthForm"], ["bottom navigation on mobile", "TabBar"], ["date input", "DatePicker"], ["kpi card", "StatCard"]]) {
+  const r = await call("search_components", { query: q, platform: q.includes("mobile") ? "native" : undefined });
+  check(`search "${q}" -> ${want}`, r.split("\n").slice(0, 3).some((l) => l.includes(want)), r.split("\n")[0]);
+}
+const dt = await call("get_component", { name: "datatable" });
+check("get_component props + example", dt.includes("interface DataTableProps") && dt.includes("<DataTable"), "");
+const src = await call("get_component", { name: "Button", platform: "native", includeSource: true });
+if (existsSync(join(here, "..", "..", "..", "mobile"))) check("source from kit dir", src.includes("## Source") && src.includes("export function Button"));
+else check("source hint without kit", src.includes("FROGICORNZ_KIT_DIR"));
+const bad = await call("get_component", { name: "Buton" });
+check("typo suggests Button", bad.includes("Button"), bad);
+const sb = await call("get_component", { name: "Sidebar", platform: "native" });
+check("unavailable platform message", sb.includes("not available for native"), sb);
+const rules = await call("get_design_rules");
+check("rules returned", rules.includes("One primary `Button`"));
+const tok = await call("get_theme_tokens", { theme: "night" });
+check("night tokens", tok.includes('"name": "night"') && tok.includes("accent"));
+await client.close();
+console.log(fails.length ? `\n${fails.length} FAILED` : "\nALL PASSED");
+process.exit(fails.length ? 1 : 0);
