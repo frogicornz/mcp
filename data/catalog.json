@@ -1,0 +1,1137 @@
+[
+ {
+  "name": "Accordion",
+  "category": "layout",
+  "platforms": {
+   "web": {
+    "summary": "Sections that open and close, e.g. FAQs or grouped settings.",
+    "file": "web/src/components/Accordion.tsx",
+    "props": "interface AccordionItem {\n  title: string;\n  content: ReactNode;\n}\n\ninterface AccordionProps {\n  items: AccordionItem[];\n  /** Let more than one section be open at once. */\n  multiple?: boolean;\n  defaultOpen?: number[];\n  /** Heading level of each section title, to fit the page outline. */\n  headingLevel?: 2 | 3 | 4;\n  className?: string;\n}",
+    "example": "<Accordion className=\"mt-2\" headingLevel={4} defaultOpen={[0]} items={[\n  { title: \"When does the client get the invoice?\", content: \"Right after you press Send. They get an email with a link to pay.\" },\n  { title: \"Can I edit an invoice after sending?\", content: \"Yes. The client sees the new version the next time they open the link.\" },\n  { title: \"What happens if a card payment fails?\", content: \"You see a banner like the one above, and we try again the next day.\" },\n]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Sections that open and close, e.g. FAQs.",
+    "file": "mobile/src/components/Accordion.tsx",
+    "props": "interface AccordionItem {\n  title: string;\n  content: string;\n}\n\ninterface AccordionProps {\n  items: AccordionItem[];\n  multiple?: boolean;\n  defaultOpen?: number[];\n}",
+    "example": "<Accordion defaultOpen={[0]} items={[\n  { title: \"When does the client get the invoice?\", content: \"Right after you press Send. They get an email with a link to pay.\" },\n  { title: \"Can I edit an invoice after sending?\", content: \"Yes. The client sees the new version the next time they open the link.\" },\n  { title: \"What happens if a card payment fails?\", content: \"You see a banner like the one above, and we try again the next day.\" },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "AccountMenu",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "Round avatar button that opens the account menu (name, email, links, Sign out).",
+    "file": "web/src/components/AccountMenu.tsx",
+    "props": "interface AccountMenuProps {\n  name: string;\n  email: string;\n  avatarSrc?: string;\n  items: MenuItem[];\n  onSignOut: () => void;\n}",
+    "example": "<AccountMenu name=\"Alex Rivera\" email=\"alex@example.com\" onSignOut={() => toast.show({ title: \"Signed out\", description: \"Demo only.\" })}\nitems={[{ label: \"Profile\", onSelect: () => toast.show({ title: \"Profile\" }) }, { label: \"Billing\", onSelect: () => toast.show({ title: \"Billing\" }) }]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Avatar button that opens an account sheet: who's signed in, links, and Sign out.",
+    "file": "mobile/src/components/AccountMenu.tsx",
+    "props": "interface AccountMenuProps {\n  name: string;\n  email: string;\n  avatarUri?: string;\n  items: MenuItem[];\n  onSignOut: () => void;\n}",
+    "example": "<AccountMenu name=\"Alex Rivera\" email=\"alex@example.com\" onSignOut={() => toast.show({ title: \"Signed out\", description: \"Demo only.\" })}\nitems={[{ label: \"Profile\", onSelect: () => toast.show({ title: \"Profile\" }) }, { label: \"Billing\", onSelect: () => toast.show({ title: \"Billing\" }) }]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Alert",
+  "category": "feedback",
+  "platforms": {
+   "web": {
+    "summary": "A message that stays on the page until it's fixed or dismissed (unlike a Toast). Warnings and errors are announced to screen readers right away.",
+    "file": "web/src/components/Alert.tsx",
+    "props": "type AlertTone = \"info\" | \"success\" | \"warning\" | \"danger\";\n\ninterface AlertProps {\n  tone?: AlertTone;\n  title: string;\n  children?: ReactNode;\n  /** e.g. a \"Retry payment\" Button. */\n  action?: ReactNode;\n  onDismiss?: () => void;\n  className?: string;\n}",
+    "example": "<Alert className=\"mt-4\" tone=\"danger\" title=\"Card payment failed for INV-1039\" onDismiss={() => setAlert(false)}\n  action={<Button size=\"sm\" variant=\"secondary\" onClick={() => { setAlert(false); toast.show({ title: \"Retrying payment\", description: \"Demo only: no card is charged.\" }); }}>Retry payment</Button>}>\n  Greenline Landscaping's card was declined. We'll try again tomorrow.\n</Alert>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "A message that stays until it's fixed or dismissed (unlike a Toast). Errors are announced right away.",
+    "file": "mobile/src/components/Alert.tsx",
+    "props": "type AlertTone = \"info\" | \"success\" | \"warning\" | \"danger\";\n\ninterface AlertProps {\n  tone?: AlertTone;\n  title: string;\n  children?: string;\n  action?: ReactNode;\n  onDismiss?: () => void;\n}",
+    "example": "<Alert tone=\"danger\" title=\"Card payment failed for INV-1039\" onDismiss={() => setAlert(false)}\n  action={<Button title=\"Retry payment\" variant=\"secondary\" size=\"sm\" onPress={() => { setAlert(false); toast.show({ title: \"Retrying payment\", description: \"Demo only: no card is charged.\" }); }} />}>\n  Greenline Landscaping's card was declined. We'll try again tomorrow.\n</Alert>",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "AuthForm",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Sign-in and sign-up card with inline checks. Wire onSubmit to your auth provider.",
+    "file": "web/src/components/AuthForm.tsx",
+    "props": "interface AuthFormProps {\n  mode: \"sign-in\" | \"sign-up\";\n  onModeChange: (mode: \"sign-in\" | \"sign-up\") => void;\n  /** Return an error message to show, or nothing on success. */\n  onSubmit: (data: { name?: string; email: string; password: string }) => Promise<string | void> | string | void;\n  onForgotPassword?: () => void;\n  brand?: string;\n  className?: string;\n}",
+    "example": "<AuthForm mode={mode} onModeChange={setMode} brand=\"Frogicornz\" onForgotPassword={() => toast.show({ title: \"Reset link sent\", description: \"Demo only.\" })}\nonSubmit={async ({ email, password }) => { await new Promise((r) => setTimeout(r, 600)); if (mode === \"sign-in\" && password !== \"frogicornz\") return \"That email and password don't match. (Demo password: frogicornz)\"; toast.show({ title: mode === \"sign-in\" ? `Signed in as ${email}` : \"Account created\", tone: \"success\", description: \"Demo only.\" }); }} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Sign-in / sign-up screen content with inline checks. Wire onSubmit to your auth provider.",
+    "file": "mobile/src/components/AuthForm.tsx",
+    "props": "interface AuthFormProps {\n  mode: \"sign-in\" | \"sign-up\";\n  onModeChange: (m: \"sign-in\" | \"sign-up\") => void;\n  onSubmit: (d: { name?: string; email: string; password: string }) => Promise<string | void> | string | void;\n  onForgotPassword?: () => void;\n  brand?: string;\n}",
+    "example": "<AuthForm mode={mode} onModeChange={setMode} brand=\"Frogicornz\" onForgotPassword={() => toast.show({ title: \"Reset link sent\", description: \"Demo only.\" })}\nonSubmit={async ({ email, password }) => { await new Promise((r) => setTimeout(r, 600)); if (mode === \"sign-in\" && password !== \"frogicornz\") return \"That email and password don't match. (Demo password: frogicornz)\"; toast.show({ title: mode === \"sign-in\" ? `Signed in as ${email}` : \"Account created\", tone: \"success\" }); }} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Avatar",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Photo, or initials when there's no photo or it fails to load.",
+    "file": "web/src/components/Avatar.tsx",
+    "props": "interface AvatarProps {\n  name: string;\n  src?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  className?: string;\n  /** Hide from screen readers when the name is already shown next to it. */\n  decorative?: boolean;\n}",
+    "example": "<Avatar name={c.name} decorative />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Photo, or initials when there's no photo or it fails to load.",
+    "file": "mobile/src/components/Avatar.tsx",
+    "props": "interface AvatarProps {\n  name: string;\n  /** Photo URL. Initials show when missing or it fails to load. */\n  uri?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** Hide from screen readers when the name is already shown next to it. */\n  decorative?: boolean;\n}",
+    "example": "<Avatar name={x.name} decorative />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Badge",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Small status label. The text carries the meaning; color only reinforces it.",
+    "file": "web/src/components/Badge.tsx",
+    "props": "type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\";\n\ninterface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  tone?: BadgeTone;\n  /** Show a colored dot before the label (status style). */\n  dot?: boolean;\n}",
+    "example": "<Badge tone={tone[r.status]}>{r.status}</Badge>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Small status label. The words carry the meaning; color only reinforces it.",
+    "file": "mobile/src/components/Badge.tsx",
+    "props": "type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\";\n\ninterface BadgeProps {\n  label: string;\n  tone?: BadgeTone;\n  dot?: boolean;\n}",
+    "example": "<Badge label={r.status[0]} tone={r.status[1]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "BarChart",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Simple vertical bar chart with no chart library. Hover or focus a bar to see its value. Screen readers get a real table of the same numbers.",
+    "file": "web/src/components/BarChart.tsx",
+    "props": "interface BarDatum {\n  label: string;\n  value: number;\n}\n\ninterface BarChartProps {\n  /** Title read by screen readers and shown above the chart. */\n  title: string;\n  data: BarDatum[];\n  /** Formats values for labels and the table, e.g. money. */\n  format?: (v: number) => string;\n  /** Index of a bar to highlight (e.g. this month). */\n  highlight?: number;\n  height?: number;\n  className?: string;\n}",
+    "example": "<BarChart className=\"mt-4\" title={`Paid, by ${range === \"week\" ? \"day\" : range === \"month\" ? \"month\" : \"year\"}`} data={CHART[range]} highlight={CHART[range].length - (range === \"week\" ? 4 : 1)}\nformat={(v) => (v >= 1000 ? `$${+(v / 1000).toFixed(v >= 100000 ? 0 : 1)}k` : `$${v}`)} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Bar chart from plain views (no chart library). Tap a bar to see its value; each bar is read aloud.",
+    "file": "mobile/src/components/BarChart.tsx",
+    "props": "interface BarDatum {\n  label: string;\n  value: number;\n}\n\ninterface BarChartProps {\n  title: string;\n  data: BarDatum[];\n  format?: (v: number) => string;\n  highlight?: number;\n  height?: number;\n}",
+    "example": "<BarChart title={range === \"week\" ? \"Paid, by day\" : range === \"month\" ? \"Paid, by month\" : \"Paid, by year\"} data={CHART[range]} format={kfmt} highlight={CHART[range].length - (range === \"week\" ? 4 : 1)} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Breadcrumbs",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "Shows where you are: Invoices / INV-1042. The last item is the current page.",
+    "file": "web/src/components/Breadcrumbs.tsx",
+    "props": "interface Crumb {\n  label: string;\n  /** Leave out for the current page (always the last crumb). */\n  href?: string;\n}",
+    "example": "<Breadcrumbs items={[{ label: \"Invoices\", href: \"#invoices\" }, { label: \"INV-1044\" }]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "Button",
+  "category": "actions",
+  "platforms": {
+   "web": {
+    "summary": "Primary action control. Use one primary button per view.",
+    "file": "web/src/components/Button.tsx",
+    "props": "type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n\ntype ButtonSize = \"sm\" | \"md\" | \"lg\";\n\ninterface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {\n  variant?: ButtonVariant;\n  size?: ButtonSize;\n  loading?: boolean;\n}",
+    "example": "<Button variant=\"secondary\" onClick={() => setQ(\"\")}>Clear search</Button>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Primary action control. Heights meet the 44pt touch-target minimum at md and lg.",
+    "file": "mobile/src/components/Button.tsx",
+    "props": "type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n\ninterface ButtonProps extends Omit<PressableProps, \"children\" | \"style\"> {\n  title: string;\n  variant?: ButtonVariant;\n  size?: \"sm\" | \"md\" | \"lg\";\n  loading?: boolean;\n  fullWidth?: boolean;\n}",
+    "example": "<Button title=\"Send invoice\" disabled={!emailOk} onPress={() => setOpen(true)} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Calendar",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Month view with event dots. A real grid: arrow keys move by day and week, Page Up/Down change month, Enter selects.",
+    "file": "web/src/components/Calendar.tsx",
+    "props": "interface CalendarEvent {\n  /** \"YYYY-MM-DD\" */\n  date: string;\n  title: string;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}\n\ninterface CalendarProps {\n  events: CalendarEvent[];\n  /** \"YYYY-MM-DD\" */\n  selected: string;\n  onSelect: (date: string) => void;\n  /** Month to open on, \"YYYY-MM\". Defaults to the selected date's month. */\n  initialMonth?: string;\n  className?: string;\n}",
+    "example": "<Calendar events={events} selected={day} onSelect={setDay} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Month view with event dots, sized for thumbs. Tap a day to select it; swipe-free month arrows.",
+    "file": "mobile/src/components/Calendar.tsx",
+    "props": "interface CalendarEvent {\n  date: string;\n  title: string;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}\n\ninterface CalendarProps {\n  events: CalendarEvent[];\n  selected: string;\n  onSelect: (date: string) => void;\n}",
+    "example": "<Calendar events={events} selected={day} onSelect={setDay} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Card",
+  "category": "layout",
+  "platforms": {
+   "web": {
+    "summary": "Surface for grouping related content.",
+    "file": "web/src/components/Card.tsx",
+    "props": "interface CardProps extends HTMLAttributes<HTMLElement> {\n  title?: string;\n  description?: string;\n  /** Right side of the header, e.g. a button or badge. */\n  action?: ReactNode;\n  footer?: ReactNode;\n  /** Use \"section\" when the card is a landmark-worthy region. */\n  as?: \"div\" | \"section\" | \"article\";\n}",
+    "example": "<Card title=\"Client list\" description={`${list.length} of ${CLIENTS.length} clients`}>\n  <SearchField label=\"Search clients\" placeholder=\"Search clients\" value={q} onValueChange={(v) => { setQ(v); setPage(1); }} />\n  {shown.length ? (\n    <ul className=\"mt-4 divide-y divide-border\">\n      {shown.map((c) => (\n        <li key={c.name} className=\"flex items-center gap-3 py-3\">\n          <Avatar name={c.name} decorative />\n          <div className=\"min-w-0 flex-1\">\n            <p className=\"truncate text-base font-medium\">{c.name}</p>\n            <p className=\"text-sm text-muted\">{c.invoices} invoice{c.invoices === 1 ? \"\" : \"s\"}</p>\n          </div>\n          <span className=\"font-mono text-base tabular-nums\">{money(c.owed)}</span>\n          <Menu label={`Actions for ${c.name}`} items={[\n            { label: \"New invoice\", onSelect: () => toast.show({ title: `New invoice for ${c.name}` }) },\n            { label: \"Send reminder\", onSelect: () => toast.show({ title: `Reminder sent to ${c.name}`, description: \"Demo only: nothing was sent.\", tone: \"success\" }) },\n            { label: \"Archive\", tone: \"danger\", onSelect: () => toast.show({ title: `${c.name} archived` }) },\n          ]} />\n        </li>\n  …",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Surface for grouping related content.",
+    "file": "mobile/src/components/Card.tsx",
+    "props": "interface CardProps extends ViewProps {\n  title?: string;\n  description?: string;\n  action?: ReactNode;\n  footer?: ReactNode;\n}",
+    "example": "<Card title=\"New invoice\" description=\"Sample form\">\n  <View style={{ gap: 14 }}>\n    <Input label=\"Client name\" placeholder=\"Harbor Bakery\" hint=\"Shown on the invoice.\" value={client} onChangeText={setClient} />\n    <Input label=\"Email\" value={email} onChangeText={setEmail} keyboardType=\"email-address\" autoCapitalize=\"none\" error={emailOk ? undefined : \"Enter a full email address.\"} />\n    <Select label=\"Payment terms\" value={terms} onChange={setTerms} options={[{ value: \"0\", label: \"Due on receipt\" }, { value: \"15\", label: \"Net 15 (due in 15 days)\" }, { value: \"30\", label: \"Net 30 (due in 30 days)\" }]} />\n    <Checkbox label=\"Send a reminder\" description=\"3 days before the due date\" checked={remind} onChange={setRemind} />\n    <Checkbox label=\"Attach PDF\" checked={pdf} onChange={setPdf} />\n  </View>\n</Card>",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Checkbox",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Real checkbox input (keyboard and screen-reader friendly) with a custom look.",
+    "file": "web/src/components/Checkbox.tsx",
+    "props": "interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, \"type\"> {\n  label: string;\n  description?: string;\n}",
+    "example": "<Checkbox key={x} label={x} checked={status.includes(x)} onChange={(e) => setStatus((s) => (e.target.checked ? [...s, x] : s.filter((y) => y !== x)))} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Whole row is tappable (44pt+), announced as a checkbox with its state.",
+    "file": "mobile/src/components/Checkbox.tsx",
+    "props": "interface CheckboxProps {\n  label: string;\n  description?: string;\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n  disabled?: boolean;\n}",
+    "example": "<Checkbox label=\"Send a reminder\" description=\"3 days before the due date\" checked={remind} onChange={setRemind} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "CodeInput",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "One-time code boxes (e.g. 6 digits from a text or email). Pasting the whole code works, and phones offer to fill it from the message (autocomplete=\"one-time-code\").",
+    "file": "web/src/components/CodeInput.tsx",
+    "props": "interface CodeInputProps {\n  label: string;\n  length?: number;\n  value: string;\n  onChange: (value: string) => void;\n  /** Called once all digits are filled. */\n  onComplete?: (value: string) => void;\n  error?: string;\n  className?: string;\n}",
+    "example": "<CodeInput label=\"Enter the 6-digit code we texted you\" value={code} error={codeErr}\nonChange={(v) => { setCode(v); setCodeErr(undefined); }}\nonComplete={(v) => (v === \"123456\" ? setVerified(true) : setCodeErr(\"That code didn't match. Demo code: 123456.\"))} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "One-time code boxes. A single hidden field holds the code, so the phone's \"From Messages\" autofill and pasting both work; the boxes just show the digits.",
+    "file": "mobile/src/components/CodeInput.tsx",
+    "props": "interface CodeInputProps {\n  label: string;\n  length?: number;\n  value: string;\n  onChange: (value: string) => void;\n  onComplete?: (value: string) => void;\n  error?: string;\n}",
+    "example": "<CodeInput label=\"Enter the 6-digit code we texted you\" value={code} error={codeErr}\nonChange={(v) => { setCode(v); setCodeErr(undefined); }}\nonComplete={(v) => (v === \"123456\" ? setOk(true) : setCodeErr(\"That code didn't match. Demo code: 123456.\"))} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Combobox",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Searchable select: type to filter, arrows to move, Enter to pick, Escape to close. Follows the ARIA combobox pattern (input + listbox).",
+    "file": "web/src/components/Combobox.tsx",
+    "props": "interface ComboOption {\n  value: string;\n  label: string;\n  /** Small second line, e.g. an email. */\n  detail?: string;\n}\n\ninterface ComboboxProps {\n  label: string;\n  options: ComboOption[];\n  value: string | null;\n  onChange: (value: string | null) => void;\n  placeholder?: string;\n  /** Shown as the last row when nothing matches, e.g. `Add \"Acme\" as a new client`. */\n  onCreate?: (text: string) => void;\n  hint?: string;\n  className?: string;\n}",
+    "example": "<Combobox label=\"Client\" options={clients} value={client} onChange={setClient} hint=\"Type a name, or add a new client.\"\nonCreate={(name) => { const v = String(clients.length); setClients((c) => [...c, { value: v, label: name }]); setClient(v); toast.show({ title: `Added ${name}`, tone: \"success\" }); }} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Searchable picker for long lists: tap the field, a full-height sheet opens with search.",
+    "file": "mobile/src/components/Combobox.tsx",
+    "props": "interface ComboOption {\n  value: string;\n  label: string;\n  detail?: string;\n}\n\ninterface ComboboxProps {\n  label: string;\n  options: ComboOption[];\n  value: string | null;\n  onChange: (value: string | null) => void;\n  placeholder?: string;\n  /** Shown as the last row when nothing matches exactly. */\n  onCreate?: (text: string) => void;\n  hint?: string;\n}",
+    "example": "<Combobox label=\"Client\" options={clients} value={client} onChange={setClient} hint=\"Search, or add a new client.\"\nonCreate={(name) => { const v = String(clients.length); setClients((x) => [...x, { value: v, label: name }]); setClient(v); toast.show({ title: `Added ${name}`, tone: \"success\" }); }} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "CommandPalette",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "⌘K command menu: a search box over pages and actions, with grouped results and arrow-key navigation. Pair with useCommandShortcut.",
+    "file": "web/src/components/CommandPalette.tsx",
+    "props": "interface Command {\n  id: string;\n  label: string;\n  /** Group heading, e.g. \"Go to\" or \"Create\". */\n  group?: string;\n  /** Keyboard hint shown on the right, e.g. \"N\". */\n  shortcut?: string;\n  keywords?: string[];\n  run: () => void;\n}\n\ninterface CommandPaletteProps {\n  commands: Command[];\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  placeholder?: string;\n}",
+    "example": "<CommandPalette open={palette} onOpenChange={setPalette} commands={[\n  { id: \"c1\", group: \"Create\", label: \"New invoice\", shortcut: \"N\", run: () => toast.show({ title: \"New invoice\" }) },\n  { id: \"c2\", group: \"Create\", label: \"New client\", keywords: [\"customer\"], run: () => toast.show({ title: \"New client\" }) },\n  { id: \"c3\", group: \"Go to\", label: \"Dashboard\", run: () => toast.show({ title: \"Dashboard\" }) },\n  { id: \"c4\", group: \"Go to\", label: \"Invoices\", run: () => toast.show({ title: \"Invoices\" }) },\n  { id: \"c5\", group: \"Go to\", label: \"Settings\", keywords: [\"preferences\", \"account\"], run: () => toast.show({ title: \"Settings\" }) },\n  { id: \"c6\", group: \"Help\", label: \"Contact support\", keywords: [\"help\", \"question\"], run: () => toast.show({ title: \"Support\" }) },\n]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "DataList",
+  "category": "data display",
+  "platforms": {
+   "native": {
+    "summary": "The phone version of a data table: search, a Sort menu, paging and optional selection.",
+    "file": "mobile/src/components/DataList.tsx",
+    "props": "interface SortOption<T> {\n  label: string;\n  compare: (a: T, b: T) => number;\n}\n\ninterface DataListProps<T> {\n  rows: T[];\n  rowKey: (row: T) => string;\n  /** Text searched by the search box. */\n  searchText: (row: T) => string;\n  renderRow: (row: T) => ReactNode;\n  sorts: SortOption<T>[];\n  pageSize?: number;\n  searchLabel?: string;\n  /** Turn on row selection; tapping a row toggles it. */\n  onSelectionChange?: (keys: string[]) => void;\n  bulkActions?: (keys: string[]) => ReactNode;\n}",
+    "example": "<DataList rows={INVS} rowKey={(r) => r.id} searchText={(r) => `${r.id} ${r.client} ${r.status}`} searchLabel=\"Search invoices\" pageSize={5}\nsorts={[\n  { label: \"Due date\", compare: (a, b) => a.due.localeCompare(b.due) },\n  { label: \"Amount, high first\", compare: (a, b) => b.amount - a.amount },\n  { label: \"Client A–Z\", compare: (a, b) => a.client.localeCompare(b.client) },\n]}\nonSelectionChange={() => {}}\nbulkActions={(keys) => <Button title={`Send ${keys.length} reminder${keys.length > 1 ? \"s\" : \"\"}`} size=\"sm\" variant=\"secondary\" onPress={() => toast.show({ title: `Reminders sent for ${keys.length}`, description: \"Demo only.\" })} />}\nrenderRow={(r) => (\n  <View style={{ flexDirection: \"row\", alignItems: \"center\", gap: 8 }}>\n    <View style={{ flex: 1 }}>\n      <Text numberOfLines={1} style={{ color: c.text, fontFamily: th.font.body, fontWeight: \"500\", fontSize: 15 }}>{r.client}</Text>\n      <Text style={{ color: c.muted, fontFamily: th.font.body, fontSize: 13 }}>{r.id} · due {new Date(r.due + \"T00:00\").toLocaleDateString(\"en-US\", { month: \"short\", day: \"numeric\" })}</Text>\n    </View>\n    <View style={{ alignItems: \"flex-end\", gap: 4 }}>\n      <Text style={{ color: c.text, fontFamily: th.font.mono, fontSize: 15 }}>{money(r.amount)}</Text>\n      <Badge label={r.status} tone={TONE[r.status]} />\n    </View>\n  …",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "DataTable",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Table with search, click-to-sort headers, paging and optional row selection.",
+    "file": "web/src/components/DataTable.tsx",
+    "props": "interface DataColumn<T> {\n  key: string;\n  header: string;\n  /** Value used for sorting and searching. */\n  value: (row: T) => string | number;\n  render?: (row: T) => ReactNode;\n  align?: \"left\" | \"right\";\n  sortable?: boolean;\n}\n\ninterface DataTableProps<T> {\n  caption: string;\n  columns: DataColumn<T>[];\n  rows: T[];\n  rowKey: (row: T) => string;\n  /** Rows per page. */\n  pageSize?: number;\n  searchLabel?: string;\n  /** Show checkboxes and report the selected keys. */\n  onSelectionChange?: (keys: string[]) => void;\n  /** Shown above the table when rows are selected, e.g. \"Send reminders\". */\n  bulkActions?: (keys: string[]) => ReactNode;\n  className?: string;\n}",
+    "example": "<DataTable caption=\"All invoices\" columns={columns} rows={INVS} rowKey={(r) => r.id} pageSize={6} searchLabel=\"Search invoices\" onSelectionChange={() => {}}\nbulkActions={(keys) => <><span className=\"text-sm\">{keys.length} selected</span><Button size=\"sm\" variant=\"secondary\" onClick={() => toast.show({ title: `Reminders sent for ${keys.length} invoices`, description: \"Demo only.\" })}>Send reminders</Button></>} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "DatePicker",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Date field using the browser's own date picker, which is the most reliable choice on phones and for screen readers. Value is \"YYYY-MM-DD\".",
+    "file": "web/src/components/DatePicker.tsx",
+    "props": "interface DatePickerProps extends Omit<InputHTMLAttributes<HTMLInputElement>, \"type\"> {\n  label: string;\n  hint?: string;\n  error?: string;\n}",
+    "example": "<DatePicker label=\"Due date\" value={due} onChange={(e) => setDue(e.target.value)} hint=\"The client sees this on the invoice.\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Date field that opens a month calendar in a bottom sheet. No extra packages needed.",
+    "file": "mobile/src/components/DatePicker.tsx",
+    "props": "interface DatePickerProps {\n  label: string;\n  /** \"YYYY-MM-DD\" */\n  value?: string;\n  onChange?: (value: string) => void;\n  hint?: string;\n  placeholder?: string;\n  /** Earliest allowed date, \"YYYY-MM-DD\". */\n  min?: string;\n}",
+    "example": "<DatePicker label=\"Due date\" value={due} onChange={setDue} hint=\"The client sees this on the invoice.\" />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "DetailList",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Label and value pairs, e.g. an invoice summary. Uses a real description list.",
+    "file": "web/src/components/DetailList.tsx",
+    "props": "interface Detail {\n  label: string;\n  value: ReactNode;\n  /** Right-align and use the number font, for money and counts. */\n  numeric?: boolean;\n}",
+    "example": "<DetailList items={[\n  { label: \"Client\", value: who?.label ?? \"—\" },\n  { label: \"Send to\", value: who?.detail ?? \"No email yet\" },\n  { label: \"Tags\", value: tags.length ? tags.join(\", \") : \"None\" },\n  { label: \"Items\", value: items.length, numeric: true },\n  { label: \"Subtotal\", value: fmt(tot.subtotal), numeric: true },\n  { label: \"Tax (8.875%)\", value: fmt(tot.tax), numeric: true },\n  { label: \"Total\", value: <strong>{fmt(tot.total)}</strong>, numeric: true },\n]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Label and value rows, e.g. an invoice summary. Each row is read as one item.",
+    "file": "mobile/src/components/DetailList.tsx",
+    "props": "interface Detail {\n  label: string;\n  value: string | number;\n  numeric?: boolean;\n  strong?: boolean;\n}",
+    "example": "<DetailList items={[\n  { label: \"Client\", value: who?.label ?? \"—\" },\n  { label: \"Send to\", value: who?.detail ?? \"No email yet\" },\n  { label: \"Tags\", value: tags.length ? tags.join(\", \") : \"None\" },\n  { label: \"Subtotal\", value: fmt(tot.subtotal), numeric: true },\n  { label: \"Tax\", value: fmt(tot.tax), numeric: true },\n  { label: \"Total\", value: fmt(tot.total), numeric: true, strong: true },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Dialog",
+  "category": "overlays",
+  "platforms": {
+   "web": {
+    "summary": "Modal dialog built on the native <dialog> element: focus is trapped, Escape closes it, and focus returns to the opener automatically.",
+    "file": "web/src/components/Dialog.tsx",
+    "props": "interface DialogProps {\n  open: boolean;\n  onClose: () => void;\n  title: string;\n  description?: string;\n  children?: ReactNode;\n  /** Buttons for the bottom row, e.g. Cancel + Confirm. */\n  actions?: ReactNode;\n  className?: string;\n}",
+    "example": "<Dialog\n  open={open}\n  onClose={() => setOpen(false)}\n  title=\"Send invoice?\"\n  description={`${who} will receive INV-1042 for $1,240.00 at ${emailOk ? email.trim() : \"their email\"}.`}\n  actions={\n    <>\n      <Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button>\n      <Button loading={sending} onClick={send}>Send invoice</Button>\n    </>\n  }\n/>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Centered modal. Android back button and tapping the backdrop both close it.",
+    "file": "mobile/src/components/Dialog.tsx",
+    "props": "interface DialogProps {\n  open: boolean;\n  onClose: () => void;\n  title: string;\n  description?: string;\n  children?: ReactNode;\n  actions?: ReactNode;\n}",
+    "example": "<Dialog open={open} onClose={() => setOpen(false)} title=\"Send invoice?\" description={`${who} will receive INV-1042 for $1,240.00 at ${emailOk ? email.trim() : \"their email\"}.`}\nactions={<><Button title=\"Cancel\" variant=\"secondary\" onPress={() => setOpen(false)} /><Button title=\"Send\" loading={sending} onPress={send} /></>} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "EmptyState",
+  "category": "feedback",
+  "platforms": {
+   "web": {
+    "summary": "What to show when a list or page has nothing in it yet. Always say what to do next.",
+    "file": "web/src/components/EmptyState.tsx",
+    "props": "interface EmptyStateProps {\n  title: string;\n  description?: string;\n  icon?: ReactNode;\n  /** Usually one Button that fixes the empty state, e.g. \"Create invoice\". */\n  action?: ReactNode;\n  className?: string;\n}",
+    "example": "<EmptyState className=\"mt-4\" title=\"No clients match\" description={`Nothing matches \"${q}\". Check the spelling or add a new client.`}\nicon={<svg className=\"h-5 w-5\" viewBox=\"0 0 16 16\" fill=\"none\"><circle cx=\"7\" cy=\"7\" r=\"4.75\" stroke=\"currentColor\" strokeWidth=\"1.5\" /><path d=\"M10.5 10.5L14 14\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"round\" /></svg>}\naction={<Button variant=\"secondary\" onClick={() => setQ(\"\")}>Clear search</Button>} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "What to show when a list has nothing in it yet. Always say what to do next.",
+    "file": "mobile/src/components/EmptyState.tsx",
+    "props": "interface EmptyStateProps {\n  title: string;\n  description?: string;\n  /** A short emoji or small icon element. */\n  icon?: ReactNode;\n  /** Usually one Button that fixes the empty state. */\n  action?: ReactNode;\n}",
+    "example": "<EmptyState icon=\"🔍\" title=\"No clients match\" description={`Nothing matches \"${q}\". Check the spelling or add a new client.`}\naction={<Button title=\"Clear search\" variant=\"secondary\" onPress={() => setQ(\"\")} />} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "FileUpload",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Drop zone plus a \"Choose files\" button, with a removable list. Uploading is up to your app.",
+    "file": "web/src/components/FileUpload.tsx",
+    "props": "interface FileUploadProps {\n  label: string;\n  /** e.g. \"image/*,.pdf\" */\n  accept?: string;\n  multiple?: boolean;\n  /** Largest file in megabytes. */\n  maxSizeMb?: number;\n  files: File[];\n  onFilesChange: (files: File[]) => void;\n  hint?: string;\n  className?: string;\n}",
+    "example": "<FileUpload className=\"mt-5\" label=\"Attachments\" accept=\"image/*,.pdf\" multiple maxSizeMb={5} files={files} onFilesChange={setFiles} hint=\"Receipts or photos. PDF or image, up to 5 MB each.\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "\"Add files\" button with a removable list. Files over the size limit are refused with a message.",
+    "file": "mobile/src/components/FileUpload.tsx",
+    "props": "interface PickedFile {\n  name: string;\n  /** Bytes. */\n  size: number;\n  uri?: string;\n}\n\ninterface FileUploadProps {\n  label: string;\n  files: PickedFile[];\n  onFilesChange: (files: PickedFile[]) => void;\n  /**\n   * Open the phone's picker and return the chosen files. Wire this to expo-document-picker or\n   * expo-image-picker in your app, so the kit itself needs no extra packages.\n   */\n  onPick: () => Promise<PickedFile[]>;\n  multiple?: boolean;\n  maxSizeMb?: number;\n  hint?: string;\n}",
+    "example": "<FileUpload label=\"Attachments\" multiple maxSizeMb={5} files={files} onFilesChange={setFiles}\nhint=\"Demo: adds a sample file each tap. Up to 5 MB.\"\nonPick={async () => { const f = SAMPLE_FILES[picks % SAMPLE_FILES.length]; setPicks((n) => n + 1); return f; }} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Header",
+  "category": "navigation",
+  "platforms": {
+   "native": {
+    "summary": "Top bar with a back button: the phone version of breadcrumbs.",
+    "file": "mobile/src/components/Header.tsx",
+    "props": "interface HeaderProps {\n  title: string;\n  /** Label of the screen you came from, e.g. \"Invoices\". Shows a back button when set. */\n  backLabel?: string;\n  onBack?: () => void;\n  /** Right side, e.g. a Menu or a small Button. */\n  action?: ReactNode;\n  /** Extra top space for the phone's status bar (use useSafeAreaInsets().top). */\n  topInset?: number;\n}",
+    "example": "<Header title=\"New invoice\" backLabel=\"Invoices\" onBack={() => toast.show({ title: \"Back to Invoices\" })}\naction={<Button title={`Filter${status.length ? ` (${status.length})` : \"\"}`} variant=\"ghost\" size=\"sm\" onPress={() => setFilterOpen(true)} />} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Hint",
+  "category": "overlays",
+  "platforms": {
+   "native": {
+    "summary": "Mobile version of a tooltip: phones have no hover, so tap the (i) to show or hide a short explanation right below. Keep it optional info.",
+    "file": "mobile/src/components/Hint.tsx",
+    "props": "interface HintProps {\n  /** Name of what the hint explains, e.g. \"late fees\". Read as \"About late fees\". */\n  topic: string;\n  content: string;\n}",
+    "example": "<Hint topic=\"late fees\" content=\"Added each month an invoice stays unpaid.\" />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Input",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Labeled text field with optional hint and error message.",
+    "file": "web/src/components/Input.tsx",
+    "props": "interface InputProps extends InputHTMLAttributes<HTMLInputElement> {\n  label: string;\n  hint?: string;\n  error?: string;\n}",
+    "example": "<Input label=\"Business name\" defaultValue=\"Harbor Bakery LLC\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Labeled text field. The label is also passed to screen readers.",
+    "file": "mobile/src/components/Input.tsx",
+    "props": "interface InputProps extends Omit<TextInputProps, \"style\"> {\n  label: string;\n  hint?: string;\n  error?: string;\n}",
+    "example": "<Input label=\"Client name\" placeholder=\"Harbor Bakery\" hint=\"Shown on the invoice.\" value={client} onChangeText={setClient} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Kanban",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Columns of cards. Drag a card to another column, or use its ⋯ menu (\"Move to…\"), which also works with a keyboard or screen reader.",
+    "file": "web/src/components/Kanban.tsx",
+    "props": "interface KanbanCard {\n  id: string;\n  title: string;\n  /** Small text under the title, e.g. client and amount. */\n  meta?: ReactNode;\n}\n\ninterface KanbanColumn {\n  id: string;\n  title: string;\n  cards: KanbanCard[];\n}\n\ninterface KanbanProps {\n  columns: KanbanColumn[];\n  onMove: (cardId: string, toColumn: string) => void;\n  className?: string;\n}",
+    "example": "<Kanban columns={cols} onMove={moveCard} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Board for phones: one column at a time (switch with the control on top), and each card's ⋯ menu moves it to another column. No fiddly dragging.",
+    "file": "mobile/src/components/Kanban.tsx",
+    "props": "interface KanbanCard {\n  id: string;\n  title: string;\n  meta?: string;\n}\n\ninterface KanbanColumn {\n  id: string;\n  title: string;\n  cards: KanbanCard[];\n}",
+    "example": "<Kanban columns={cols} onMove={move} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "LineItems",
+  "category": "business",
+  "platforms": {
+   "web": {
+    "summary": "Editable invoice rows (description, quantity, price) with live subtotal, tax and total.",
+    "file": "web/src/components/LineItems.tsx",
+    "props": "interface LineItem {\n  id: string;\n  description: string;\n  quantity: number;\n  /** Price per unit in cents. */\n  unitPrice: number | null;\n}\n\ninterface LineItemsProps {\n  items: LineItem[];\n  onChange: (items: LineItem[]) => void;\n  /** e.g. 0.08875 for 8.875%. */\n  taxRate?: number;\n  currency?: string;\n  locale?: string;\n  className?: string;\n}",
+    "example": "<LineItems items={items} onChange={setItems} taxRate={tax} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Invoice rows as stacked cards (they don't fit as columns on a phone), with live totals.",
+    "file": "mobile/src/components/LineItems.tsx",
+    "props": "interface LineItem {\n  id: string;\n  description: string;\n  quantity: number;\n  /** Price per unit in cents. */\n  unitPrice: number | null;\n}\n\ninterface LineItemsProps {\n  items: LineItem[];\n  onChange: (items: LineItem[]) => void;\n  taxRate?: number;\n  currency?: string;\n  locale?: string;\n}",
+    "example": "<LineItems items={items} onChange={setItems} taxRate={tax} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Menu",
+  "category": "actions",
+  "platforms": {
+   "web": {
+    "summary": "Dropdown of actions (row actions, \"more\" menus). Keyboard: Enter/Space/ArrowDown opens; arrows, Home, End move; Escape closes and returns focus.",
+    "file": "web/src/components/Menu.tsx",
+    "props": "interface MenuItem {\n  label: string;\n  onSelect: () => void;\n  /** \"danger\" for destructive actions like Delete. */\n  tone?: \"default\" | \"danger\";\n  disabled?: boolean;\n  /** Draw a line above this item. */\n  separatorBefore?: boolean;\n}\n\ninterface MenuProps {\n  /** Accessible name of the trigger, e.g. \"Actions for Harbor Bakery\". */\n  label: string;\n  items: MenuItem[];\n  /** Trigger content; defaults to a \"…\" icon. */\n  trigger?: ReactNode;\n  align?: \"start\" | \"end\";\n  /** Shown above the items, e.g. the signed-in user's name and email. */\n  header?: ReactNode;\n  /** Classes for the trigger button (e.g. to make it round). */\n  triggerClassName?: string;\n  className?: string;\n}",
+    "example": "<Menu label={`Actions for ${c.name}`} items={[\n  { label: \"New invoice\", onSelect: () => toast.show({ title: `New invoice for ${c.name}` }) },\n  { label: \"Send reminder\", onSelect: () => toast.show({ title: `Reminder sent to ${c.name}`, description: \"Demo only: nothing was sent.\", tone: \"success\" }) },\n  { label: \"Archive\", tone: \"danger\", onSelect: () => toast.show({ title: `${c.name} archived` }) },\n]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "\"More\" button that opens an action sheet (the native phone pattern for row actions).",
+    "file": "mobile/src/components/Menu.tsx",
+    "props": "interface MenuItem {\n  label: string;\n  onSelect: () => void;\n  tone?: \"default\" | \"danger\";\n  disabled?: boolean;\n}\n\ninterface MenuProps {\n  /** Accessible name of the trigger, e.g. \"Actions for Harbor Bakery\". */\n  label: string;\n  items: MenuItem[];\n  /** Title shown at the top of the sheet. */\n  title?: string;\n  trigger?: ReactNode;\n}",
+    "example": "<Menu label={`Actions for ${x.name}`} title={x.name} items={[\n  { label: \"New invoice\", onSelect: () => toast.show({ title: `New invoice for ${x.name}` }) },\n  { label: \"Send reminder\", onSelect: () => toast.show({ title: `Reminder sent to ${x.name}`, description: \"Demo only: nothing was sent.\", tone: \"success\" }) },\n  { label: \"Archive\", tone: \"danger\", onSelect: () => toast.show({ title: `${x.name} archived` }) },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "MoneyField",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Amount field: shows the currency symbol, accepts \"1240\", \"1,240.5\" or \"$1,240\", tidies the number when you leave the field, stores cents.",
+    "file": "web/src/components/MoneyField.tsx",
+    "props": "interface MoneyFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"value\" | \"onChange\" | \"defaultValue\"> {\n  label: string;\n  /** Amount in cents (whole number), so there are no rounding errors. null when empty. */\n  value: number | null;\n  onValueChange: (cents: number | null) => void;\n  currency?: string;\n  locale?: string;\n  hint?: string;\n  error?: string;\n}",
+    "example": "<MoneyField label=\"Amount\" value={amount} onValueChange={setAmount} hint=\"Type any amount; it's tidied when you leave the field.\" error={amount != null && amount <= 0 ? \"Enter an amount above zero.\" : undefined} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Amount field with the phone's number keypad. Tidies the number when you leave it; stores cents.",
+    "file": "mobile/src/components/MoneyField.tsx",
+    "props": "interface MoneyFieldProps extends Omit<TextInputProps, \"style\" | \"value\" | \"onChangeText\" | \"defaultValue\"> {\n  label: string;\n  /** Amount in cents (whole number). null when empty. */\n  value: number | null;\n  onValueChange: (cents: number | null) => void;\n  currency?: string;\n  locale?: string;\n  hint?: string;\n  error?: string;\n}",
+    "example": "<MoneyField label=\"Amount\" value={amount} onValueChange={setAmount} hint=\"Tidied when you leave the field.\" error={amount != null && amount <= 0 ? \"Enter an amount above zero.\" : undefined} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "NotificationList",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Notifications with unread markers and \"Mark all as read\". Unread state is spoken, not just shown as a dot.",
+    "file": "web/src/components/NotificationList.tsx",
+    "props": "interface Notification {\n  id: string;\n  title: string;\n  body?: string;\n  time: string;\n  unread?: boolean;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}\n\ninterface NotificationListProps {\n  items: Notification[];\n  onOpen?: (n: Notification) => void;\n  onMarkAllRead?: () => void;\n  className?: string;\n}",
+    "example": "<NotificationList items={notes} onMarkAllRead={() => setNotes((n) => n.map((x) => ({ ...x, unread: false })))} onOpen={(n) => setNotes((all) => all.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Notifications with unread dots (also spoken) and \"Mark all as read\".",
+    "file": "mobile/src/components/NotificationList.tsx",
+    "props": "interface Notification {\n  id: string;\n  title: string;\n  body?: string;\n  time: string;\n  unread?: boolean;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}",
+    "example": "<NotificationList items={notes} onMarkAllRead={() => setNotes((n) => n.map((x) => ({ ...x, unread: false })))} onOpen={(n) => setNotes((a) => a.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "OnboardingChecklist",
+  "category": "business",
+  "platforms": {
+   "web": {
+    "summary": "\"Get started\" checklist with progress. Finished tasks collapse to one line.",
+    "file": "web/src/components/OnboardingChecklist.tsx",
+    "props": "interface ChecklistTask {\n  id: string;\n  title: string;\n  description?: string;\n  done: boolean;\n  /** e.g. a small Button that takes the user to the task. */\n  action?: ReactNode;\n}",
+    "example": "<OnboardingChecklist tasks={tasks.map((t) => ({ ...t, action: !t.done ? <Button size=\"sm\" variant=\"secondary\" onClick={() => finish(t.id)}>{t.id === \"t2\" ? \"Connect\" : \"Start\"}</Button> : undefined }))} onDismiss={() => toast.show({ title: \"Checklist hidden\" })} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "\"Get started\" checklist with progress. Finished tasks shrink to one line.",
+    "file": "mobile/src/components/OnboardingChecklist.tsx",
+    "props": "interface ChecklistTask {\n  id: string;\n  title: string;\n  description?: string;\n  done: boolean;\n  action?: ReactNode;\n}",
+    "example": "<OnboardingChecklist tasks={tasks.map((x) => ({ ...x, action: x.done ? undefined : <Button title={x.id === \"t2\" ? \"Connect\" : \"Start\"} size=\"sm\" variant=\"secondary\" onPress={() => setTasks((ts) => ts.map((y) => (y.id === x.id ? { ...y, done: true } : y)))} /> }))} onDismiss={() => toast.show({ title: \"Checklist hidden\" })} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Pagination",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "Previous / next and page numbers for long lists.",
+    "file": "web/src/components/Pagination.tsx",
+    "props": "interface PaginationProps {\n  page: number;\n  pageCount: number;\n  onChange: (page: number) => void;\n  label?: string;\n  className?: string;\n}",
+    "example": "<Pagination className=\"mt-4\" label=\"Client pages\" page={cur} pageCount={pages} onChange={setPage} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Phone-sized pager: Previous, \"Page 2 of 5\", Next. Big enough to tap.",
+    "file": "mobile/src/components/Pagination.tsx",
+    "props": "interface PaginationProps {\n  page: number;\n  pageCount: number;\n  onChange: (page: number) => void;\n}",
+    "example": "<Pagination page={cur} pageCount={pages} onChange={setPage} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "PasswordInput",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Password field with a Show/Hide button.",
+    "file": "web/src/components/AuthForm.tsx",
+    "props": "interface PasswordInputProps {\n  label: string;\n  value: string;\n  onChange: (v: string) => void;\n  autoComplete?: \"current-password\" | \"new-password\";\n  hint?: string;\n  error?: string;\n}",
+    "example": "",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Password field with a Show/Hide button; works with the phone's password manager.",
+    "file": "mobile/src/components/AuthForm.tsx",
+    "props": "interface PasswordInputProps {\n  label: string;\n  value: string;\n  onChange: (v: string) => void;\n  newPassword?: boolean;\n  hint?: string;\n  error?: string;\n}",
+    "example": "",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Popover",
+  "category": "overlays",
+  "platforms": {
+   "web": {
+    "summary": "A small panel attached to a button, for quick filters or settings. Unlike a Menu it can hold any content. Escape or clicking outside closes it and focus goes back to the button.",
+    "file": "web/src/components/Popover.tsx",
+    "props": "interface PopoverProps {\n  /** Text or content of the button that opens it. */\n  trigger: ReactNode;\n  /** Accessible name of the panel, e.g. \"Filter invoices\". */\n  label: string;\n  /** Panel content; may hold fields and buttons. Receives close(). */\n  children: (close: () => void) => ReactNode;\n  align?: \"start\" | \"end\";\n  className?: string;\n}",
+    "example": "<Popover trigger={`Filter${status.length ? ` (${status.length})` : \"\"}`} label=\"Filter invoices\" align=\"end\">\n  {(close) => (\n    <div className=\"grid gap-3\">\n      <p className=\"text-sm font-medium\">Status</p>\n      {[\"Draft\", \"Sent\", \"Overdue\", \"Paid\"].map((x) => (\n        <Checkbox key={x} label={x} checked={status.includes(x)} onChange={(e) => setStatus((s) => (e.target.checked ? [...s, x] : s.filter((y) => y !== x)))} />\n      ))}\n      <div className=\"mt-1 flex justify-end gap-2\">\n        <Button variant=\"ghost\" size=\"sm\" onClick={() => setStatus([])}>Clear</Button>\n        <Button size=\"sm\" onClick={close}>Apply</Button>\n      </div>\n    </div>\n  )}\n</Popover>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "PricingTable",
+  "category": "business",
+  "platforms": {
+   "web": {
+    "summary": "Plan cards with a Monthly / Yearly switch. Prices use the number font and line up.",
+    "file": "web/src/components/PricingTable.tsx",
+    "props": "interface Plan {\n  name: string;\n  description: string;\n  /** Price per month in whole currency units (e.g. 19). 0 shows \"Free\". */\n  monthly: number;\n  /** Price per month when billed yearly. Leave out to hide the toggle effect for this plan. */\n  yearly?: number;\n  features: string[];\n  /** The plan to steer people to; gets a badge and accent border. */\n  featured?: boolean;\n  cta: ReactNode;\n}\n\ninterface PricingTableProps {\n  plans: Plan[];\n  currency?: string;\n  locale?: string;\n  /** Shown next to \"Yearly\", e.g. \"Save 20%\". */\n  yearlyNote?: string;\n  className?: string;\n}",
+    "example": "<PricingTable yearlyNote=\"Save 20%\" plans={[\n  { name: \"Starter\", description: \"For freelancers getting going.\", monthly: 0, features: [\"5 invoices a month\", \"Card payments\", \"Email reminders\"], cta: <Button variant=\"secondary\" className=\"w-full\">Start free</Button> },\n  { name: \"Pro\", description: \"For a growing small business.\", monthly: 19, yearly: 15.2, features: [\"Unlimited invoices\", \"Automatic reminders\", \"Reports\", \"3 team members\"], featured: true, cta: <Button className=\"w-full\">Try Pro free</Button> },\n  { name: \"Team\", description: \"For shops with staff.\", monthly: 49, yearly: 39.2, features: [\"Everything in Pro\", \"10 team members\", \"Approvals\", \"Priority support\"], cta: <Button variant=\"secondary\" className=\"w-full\">Contact sales</Button> },\n]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Plan cards stacked for phones, with a Monthly / Yearly switch.",
+    "file": "mobile/src/components/PricingTable.tsx",
+    "props": "interface Plan {\n  name: string;\n  description: string;\n  monthly: number;\n  yearly?: number;\n  features: string[];\n  featured?: boolean;\n  cta: ReactNode;\n}",
+    "example": "<PricingTable yearlyNote=\"−20%\" plans={[\n  { name: \"Starter\", description: \"For freelancers getting going.\", monthly: 0, features: [\"5 invoices a month\", \"Card payments\"], cta: <Button title=\"Start free\" variant=\"secondary\" /> },\n  { name: \"Pro\", description: \"For a growing small business.\", monthly: 19, yearly: 15.2, features: [\"Unlimited invoices\", \"Automatic reminders\", \"Reports\"], featured: true, cta: <Button title=\"Try Pro free\" /> },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Progress",
+  "category": "feedback",
+  "platforms": {
+   "web": {
+    "summary": "Progress toward a goal or through a task.",
+    "file": "web/src/components/Progress.tsx",
+    "props": "interface ProgressProps {\n  label: string;\n  /** 0 to max. Leave out for an \"in progress, unknown amount\" bar. */\n  value?: number;\n  max?: number;\n  /** Text on the right, e.g. \"$3,400 of $5,000\". Defaults to a percentage. */\n  valueText?: string;\n  tone?: \"accent\" | \"success\" | \"warning\" | \"danger\";\n  className?: string;\n}",
+    "example": "<Progress label=\"Collected\" value={3400} max={5000} valueText=\"$3,400 of $5,000\" tone=\"success\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Progress toward a goal or through a task.",
+    "file": "mobile/src/components/Progress.tsx",
+    "props": "interface ProgressProps {\n  label: string;\n  value: number;\n  max?: number;\n  /** Text on the right, e.g. \"$3,400 of $5,000\". Defaults to a percentage. */\n  valueText?: string;\n  tone?: \"accent\" | \"success\" | \"warning\" | \"danger\";\n}",
+    "example": "<Progress label=\"Collected\" value={3400} max={5000} valueText=\"$3,400 of $5,000\" tone=\"success\" />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "QuantityInput",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "− 1 + control for counts. Typing works too; arrow keys step.",
+    "file": "web/src/components/QuantityInput.tsx",
+    "props": "interface QuantityInputProps {\n  label: string;\n  value: number;\n  onChange: (value: number) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  /** Hide the label visually (e.g. inside a table row); it's still read aloud. */\n  hideLabel?: boolean;\n  className?: string;\n}",
+    "example": "",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "− 1 + control with big tap targets. Screen readers can swipe up/down to change it.",
+    "file": "mobile/src/components/QuantityInput.tsx",
+    "props": "interface QuantityInputProps {\n  label: string;\n  value: number;\n  onChange: (value: number) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  hideLabel?: boolean;\n}",
+    "example": "",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "QuickSearch",
+  "category": "navigation",
+  "platforms": {
+   "native": {
+    "summary": "Full-screen \"search everything\" for phones: the mobile version of a ⌘K command menu.",
+    "file": "mobile/src/components/QuickSearch.tsx",
+    "props": "interface Command {\n  id: string;\n  label: string;\n  group?: string;\n  keywords?: string[];\n  run: () => void;\n}",
+    "example": "<QuickSearch open={search} onOpenChange={setSearch} commands={[\n  { id: \"c1\", group: \"Create\", label: \"New invoice\", run: () => toast.show({ title: \"New invoice\" }) },\n  { id: \"c2\", group: \"Create\", label: \"New client\", keywords: [\"customer\"], run: () => toast.show({ title: \"New client\" }) },\n  { id: \"c3\", group: \"Go to\", label: \"Dashboard\", run: () => toast.show({ title: \"Dashboard\" }) },\n  { id: \"c4\", group: \"Go to\", label: \"Settings\", keywords: [\"preferences\"], run: () => toast.show({ title: \"Settings\" }) },\n  { id: \"c5\", group: \"Help\", label: \"Contact support\", keywords: [\"help\"], run: () => toast.show({ title: \"Support\" }) },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "RadioGroup",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Pick exactly one option. Uses real radio inputs, so arrow keys work.",
+    "file": "web/src/components/RadioGroup.tsx",
+    "props": "interface RadioOption {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n}\n\ninterface RadioGroupProps {\n  label: string;\n  options: RadioOption[];\n  value: string;\n  onChange: (value: string) => void;\n  /** \"cards\" shows each option as a bordered box (good for plans or payment methods). */\n  variant?: \"list\" | \"cards\";\n  name?: string;\n  className?: string;\n}",
+    "example": "<RadioGroup className=\"mt-5\" label=\"How can the client pay?\" variant=\"cards\" value={method} onChange={setMethod} options={[\n  { value: \"card\", label: \"Card\", description: \"2.9% + 30¢ per payment\" },\n  { value: \"bank\", label: \"Bank transfer\", description: \"Free, takes 2–3 days\" },\n  { value: \"check\", label: \"Check\", description: \"Mark as paid by hand\" },\n  { value: \"cash\", label: \"Cash\", description: \"Mark as paid by hand\", disabled: true },\n]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Pick exactly one option. Each whole row is tappable.",
+    "file": "mobile/src/components/RadioGroup.tsx",
+    "props": "interface RadioOption {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n}\n\ninterface RadioGroupProps {\n  label: string;\n  options: RadioOption[];\n  value: string;\n  onChange: (value: string) => void;\n  /** \"cards\" shows each option as a bordered box. */\n  variant?: \"list\" | \"cards\";\n}",
+    "example": "<RadioGroup label=\"How can the client pay?\" variant=\"cards\" value={method} onChange={setMethod} options={[\n  { value: \"card\", label: \"Card\", description: \"2.9% + 30¢ per payment\" },\n  { value: \"bank\", label: \"Bank transfer\", description: \"Free, takes 2–3 days\" },\n  { value: \"check\", label: \"Check\", description: \"Mark as paid by hand\" },\n  { value: \"cash\", label: \"Cash\", description: \"Mark as paid by hand\", disabled: true },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "SearchField",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Search box with an icon and a clear button. Escape also clears it.",
+    "file": "web/src/components/SearchField.tsx",
+    "props": "interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, \"type\" | \"value\" | \"onChange\"> {\n  /** Read by screen readers; shown only if showLabel is true. */\n  label: string;\n  showLabel?: boolean;\n  value: string;\n  onValueChange: (value: string) => void;\n}",
+    "example": "<SearchField label=\"Search clients\" placeholder=\"Search clients\" value={q} onValueChange={(v) => { setQ(v); setPage(1); }} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Search box with an icon and a clear button.",
+    "file": "mobile/src/components/SearchField.tsx",
+    "props": "interface SearchFieldProps extends Omit<TextInputProps, \"style\" | \"value\" | \"onChangeText\"> {\n  /** Read by screen readers. */\n  label: string;\n  value: string;\n  onValueChange: (value: string) => void;\n}",
+    "example": "<SearchField label=\"Search clients\" placeholder=\"Search clients\" value={q} onValueChange={(v) => { setQ(v); setPage(1); }} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "SegmentedControl",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "2–5 mutually exclusive choices shown side by side, e.g. Week / Month / Year. Arrow keys move.",
+    "file": "web/src/components/SegmentedControl.tsx",
+    "props": "interface SegmentedControlProps {\n  label: string;\n  options: { value: string; label: string }[];\n  value: string;\n  onChange: (value: string) => void;\n  size?: \"sm\" | \"md\";\n  className?: string;\n}",
+    "example": "<SegmentedControl label=\"Time range\" value={range} onChange={setRange} size=\"sm\" options={[{ value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }, { value: \"year\", label: \"Year\" }]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "2–5 mutually exclusive choices side by side, e.g. Week / Month / Year.",
+    "file": "mobile/src/components/SegmentedControl.tsx",
+    "props": "interface SegmentedControlProps {\n  label: string;\n  options: { value: string; label: string }[];\n  value: string;\n  onChange: (value: string) => void;\n}",
+    "example": "<SegmentedControl label=\"Time range\" value={range} onChange={setRange} options={[{ value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }, { value: \"year\", label: \"Year\" }]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Select",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Native select (best accessibility and mobile behavior) styled to match Input.",
+    "file": "web/src/components/Select.tsx",
+    "props": "interface SelectOption {\n  value: string;\n  label: string;\n}\n\ninterface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, \"children\"> {\n  label: string;\n  options: SelectOption[];\n  placeholder?: string;\n  hint?: string;\n}",
+    "example": "<Select label=\"Payment terms\" placeholder=\"Choose terms\" hint=\"When the client has to pay.\" options={[{ value: \"0\", label: \"Due on receipt\" }, { value: \"15\", label: \"Net 15 (due in 15 days)\" }, { value: \"30\", label: \"Net 30 (due in 30 days)\" }]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Field that opens a bottom sheet of choices (the native mobile pattern).",
+    "file": "mobile/src/components/Select.tsx",
+    "props": "interface SelectOption {\n  value: string;\n  label: string;\n}\n\ninterface SelectProps {\n  label: string;\n  options: SelectOption[];\n  value?: string;\n  onChange?: (value: string) => void;\n  placeholder?: string;\n}",
+    "example": "<Select label=\"Payment terms\" value={terms} onChange={setTerms} options={[{ value: \"0\", label: \"Due on receipt\" }, { value: \"15\", label: \"Net 15 (due in 15 days)\" }, { value: \"30\", label: \"Net 30 (due in 30 days)\" }]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "SettingsPage",
+  "category": "layout",
+  "platforms": {
+   "web": {
+    "summary": "Page wrapper that draws a line between sections.",
+    "file": "web/src/components/SettingsSection.tsx",
+    "props": "interface SettingsSectionProps {\n  title: string;\n  description?: string;\n  children: ReactNode;\n  /** e.g. a Save button, shown at the bottom right of the section. */\n  footer?: ReactNode;\n  /** \"danger\" outlines the section in red, for Delete account and similar. */\n  tone?: \"default\" | \"danger\";\n  className?: string;\n}",
+    "example": "<SettingsPage title=\"Settings\">\n  <SettingsSection title=\"Business details\" description=\"Shown on every invoice you send.\" footer={<Button size=\"sm\" onClick={() => toast.show({ title: \"Saved\", tone: \"success\" })}>Save</Button>}>\n    <Input label=\"Business name\" defaultValue=\"Harbor Bakery LLC\" />\n    <Input label=\"Invoice email\" type=\"email\" defaultValue=\"billing@harborbakery.com\" />\n  </SettingsSection>\n  <SettingsSection title=\"Reminders\" description=\"Nudge clients automatically.\">\n    <Switch label=\"Send automatic reminders\" checked onChange={() => {}} />\n  </SettingsSection>\n  <SettingsSection title=\"Delete account\" description=\"This removes all invoices and clients. It can't be undone.\" tone=\"danger\">\n    <div><Button variant=\"danger\" size=\"sm\" onClick={() => toast.show({ title: \"Demo only: nothing was deleted.\" })}>Delete account</Button></div>\n  </SettingsSection>\n</SettingsPage>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "SettingsRow",
+  "category": "layout",
+  "platforms": {
+   "native": {
+    "summary": "One row in a settings group, like the phone's own Settings app.",
+    "file": "mobile/src/components/SettingsSection.tsx",
+    "props": "interface SettingsRowProps {\n  label: string;\n  /** Current value shown on the right, e.g. \"Net 15\". */\n  value?: string;\n  onPress?: () => void;\n  /** Replaces the value/chevron, e.g. a Switch. */\n  control?: ReactNode;\n  tone?: \"default\" | \"danger\";\n}",
+    "example": "<SettingsRow label=\"Business name\" value=\"Harbor Bakery LLC\" onPress={() => toast.show({ title: \"Edit business name\" })} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "SettingsSection",
+  "category": "layout",
+  "platforms": {
+   "web": {
+    "summary": "One block of a settings page: title and explanation on the left, fields on the right. Stack several with <SettingsPage>. On phones the two columns stack.",
+    "file": "web/src/components/SettingsSection.tsx",
+    "props": "interface SettingsSectionProps {\n  title: string;\n  description?: string;\n  children: ReactNode;\n  /** e.g. a Save button, shown at the bottom right of the section. */\n  footer?: ReactNode;\n  /** \"danger\" outlines the section in red, for Delete account and similar. */\n  tone?: \"default\" | \"danger\";\n  className?: string;\n}",
+    "example": "<SettingsSection title=\"Business details\" description=\"Shown on every invoice you send.\" footer={<Button size=\"sm\" onClick={() => toast.show({ title: \"Saved\", tone: \"success\" })}>Save</Button>}>\n  <Input label=\"Business name\" defaultValue=\"Harbor Bakery LLC\" />\n  <Input label=\"Invoice email\" type=\"email\" defaultValue=\"billing@harborbakery.com\" />\n</SettingsSection>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "A titled group of SettingsRows with an optional note underneath.",
+    "file": "mobile/src/components/SettingsSection.tsx",
+    "props": "interface SettingsRowProps {\n  label: string;\n  /** Current value shown on the right, e.g. \"Net 15\". */\n  value?: string;\n  onPress?: () => void;\n  /** Replaces the value/chevron, e.g. a Switch. */\n  control?: ReactNode;\n  tone?: \"default\" | \"danger\";\n}",
+    "example": "<SettingsSection title=\"Business\" footer=\"Shown on every invoice you send.\">\n  <SettingsRow label=\"Business name\" value=\"Harbor Bakery LLC\" onPress={() => toast.show({ title: \"Edit business name\" })} />\n  <SettingsRow label=\"Payment terms\" value=\"Net 15\" onPress={() => toast.show({ title: \"Edit payment terms\" })} />\n  <SettingsRow label=\"Automatic reminders\" control={<Switch label=\"Automatic reminders\" checked={remind} onChange={setRemind} />} />\n</SettingsSection>",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Sheet",
+  "category": "overlays",
+  "platforms": {
+   "native": {
+    "summary": "A panel that slides up from the bottom, for quick filters or settings: the phone version of a popover. Tap outside, the ✕, or the back gesture to close.",
+    "file": "mobile/src/components/Sheet.tsx",
+    "props": "interface SheetProps {\n  open: boolean;\n  onClose: () => void;\n  title: string;\n  children: ReactNode;\n  /** Buttons pinned to the bottom, e.g. Clear and Apply. */\n  footer?: ReactNode;\n}",
+    "example": "<Sheet open={filterOpen} onClose={() => setFilterOpen(false)} title=\"Filter invoices\"\n  footer={<><Button title=\"Clear\" variant=\"ghost\" onPress={() => setStatus([])} /><Button title=\"Apply\" onPress={() => setFilterOpen(false)} /></>}>\n  {[\"Draft\", \"Sent\", \"Overdue\", \"Paid\"].map((x) => (\n    <Checkbox key={x} label={x} checked={status.includes(x)} onChange={(on) => setStatus((s) => (on ? [...s, x] : s.filter((y) => y !== x)))} />\n  ))}\n</Sheet>",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Sidebar",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "App navigation down the left side. On narrow screens it becomes a scrolling row of links.",
+    "file": "web/src/components/Sidebar.tsx",
+    "props": "interface SidebarItem {\n  label: string;\n  href: string;\n  icon?: ReactNode;\n  /** Small count, e.g. overdue invoices. */\n  badge?: string | number;\n}\n\ninterface SidebarProps {\n  items: SidebarItem[];\n  /** href of the current page. */\n  current: string;\n  /** Logo or app name at the top. */\n  brand?: ReactNode;\n  footer?: ReactNode;\n  label?: string;\n  onNavigate?: (href: string, e: React.MouseEvent) => void;\n  className?: string;\n}",
+    "example": "<Sidebar\n  items={NAV}\n  current={nav}\n  onNavigate={(h, e) => { e.preventDefault(); setNav(h); }}\n  brand={<span className=\"font-heading text-md font-semibold\">Frogicornz</span>}\n  footer={<span className=\"text-sm text-muted\">Harbor Bakery LLC</span>}\n/>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "Skeleton",
+  "category": "feedback",
+  "platforms": {
+   "web": {
+    "summary": "A grey placeholder shape shown while content loads. Pulses unless the user prefers reduced motion.",
+    "file": "web/src/components/Skeleton.tsx",
+    "props": "",
+    "example": "<Skeleton className=\"h-3 w-24\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "A grey placeholder shape shown while content loads. Pulses unless the phone's \"Reduce motion\" is on.",
+    "file": "mobile/src/components/Skeleton.tsx",
+    "props": "interface SkeletonProps {\n  width?: DimensionValue;\n  height?: number;\n  circle?: boolean;\n}",
+    "example": "",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "SkeletonList",
+  "category": "feedback",
+  "platforms": {
+   "web": {
+    "summary": "Ready-made loading placeholder for a list of rows. Announces \"Loading\" to screen readers.",
+    "file": "web/src/components/Skeleton.tsx",
+    "props": "",
+    "example": "<SkeletonList className=\"mt-2\" rows={3} label=\"Loading invoices\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Ready-made loading placeholder for a list of rows. Announced as \"Loading\" once.",
+    "file": "mobile/src/components/Skeleton.tsx",
+    "props": "interface SkeletonProps {\n  width?: DimensionValue;\n  height?: number;\n  circle?: boolean;\n}",
+    "example": "<SkeletonList rows={3} label=\"Loading invoices\" />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "StatCard",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "A headline number with an optional change from the last period.",
+    "file": "web/src/components/StatCard.tsx",
+    "props": "interface StatCardProps extends HTMLAttributes<HTMLDivElement> {\n  label: string;\n  value: string;\n  /** e.g. { value: \"+12%\", direction: \"up\", good: true } */\n  change?: { value: string; direction: \"up\" | \"down\"; good?: boolean };\n  description?: string;\n}",
+    "example": "<StatCard label=\"Unpaid\" value=\"$12,400.00\" change={{ value: \"8%\", direction: \"down\", good: true }} description=\"vs. last month\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "A headline number with an optional change from the last period.",
+    "file": "mobile/src/components/StatCard.tsx",
+    "props": "interface StatCardProps {\n  label: string;\n  value: string;\n  change?: { value: string; direction: \"up\" | \"down\"; good?: boolean };\n  description?: string;\n}",
+    "example": "<StatCard label=\"Unpaid\" value=\"$12,400\" change={{ value: \"8%\", direction: \"down\", good: true }} description=\"vs. Nov\" />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Steps",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "Shows progress through a multi-step flow: 1 Details → 2 Items → 3 Send.",
+    "file": "web/src/components/Steps.tsx",
+    "props": "interface StepsProps {\n  steps: string[];\n  /** Index of the current step (0-based). */\n  current: number;\n  label?: string;\n  className?: string;\n}",
+    "example": "<Steps steps={steps} current={step} label=\"Invoice steps\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Progress through a multi-step flow. On phones only the current step's name shows, plus \"Step 2 of 3\".",
+    "file": "mobile/src/components/Steps.tsx",
+    "props": "",
+    "example": "<Steps steps={steps} current={step} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Switch",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "On/off setting that takes effect right away. For choices saved with a form, use Checkbox.",
+    "file": "web/src/components/Switch.tsx",
+    "props": "interface SwitchProps {\n  label: string;\n  description?: string;\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n  disabled?: boolean;\n  className?: string;\n}",
+    "example": "<Switch label=\"Automatic reminders\" description=\"Email clients when an invoice is 3 days late.\" checked={auto} onChange={setAuto} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "On/off setting that takes effect right away. Uses the phone's own switch, themed. The whole row is tappable.",
+    "file": "mobile/src/components/Switch.tsx",
+    "props": "interface SwitchProps {\n  label: string;\n  description?: string;\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n  disabled?: boolean;\n}",
+    "example": "<Switch label=\"Automatic reminders\" description=\"Email clients when an invoice is 3 days late.\" checked={auto} onChange={setAuto} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "TabBar",
+  "category": "navigation",
+  "platforms": {
+   "native": {
+    "summary": "App navigation along the bottom of the screen: the phone version of a sidebar. 3–5 items.",
+    "file": "mobile/src/components/TabBar.tsx",
+    "props": "interface TabBarItem {\n  key: string;\n  label: string;\n  /** A short glyph or emoji; pass your icon library's element via renderIcon instead if you prefer. */\n  icon?: string;\n  badge?: number;\n}\n\ninterface TabBarProps {\n  items: TabBarItem[];\n  current: string;\n  onChange: (key: string) => void;\n  /** Extra bottom space for the phone's home bar (use useSafeAreaInsets().bottom). */\n  bottomInset?: number;\n}",
+    "example": "<TabBar current={tab} onChange={setTab} items={[\n  { key: \"home\", label: \"Home\", icon: \"⌂\" },\n  { key: \"invoices\", label: \"Invoices\", icon: \"🧾\", badge: 3 },\n  { key: \"clients\", label: \"Clients\", icon: \"👥\" },\n  { key: \"settings\", label: \"Settings\", icon: \"⚙\" },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Table",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Data table. Scrolls sideways on small screens instead of squashing columns.",
+    "file": "web/src/components/Table.tsx",
+    "props": "interface Column<Row> {\n  key: string;\n  header: string;\n  /** Right-align numbers and money. */\n  align?: \"left\" | \"right\";\n  /** Relative column width, e.g. \"20%\". */\n  width?: string;\n  render?: (row: Row) => ReactNode;\n}\n\ninterface TableProps<Row> {\n  columns: Column<Row>[];\n  rows: Row[];\n  /** Which field identifies a row; it becomes the row header for screen readers. */\n  rowKey: keyof Row;\n  caption?: string;\n  emptyText?: string;\n  className?: string;\n}",
+    "example": "<Table className=\"mt-4\" caption=\"December invoices\" columns={columns} rows={invoices} rowKey=\"id\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Phone screens are too narrow for real columns, so the mobile table is a list: title and subtitle on the left, value and status on the right.",
+    "file": "mobile/src/components/Table.tsx",
+    "props": "interface TableRow {\n  id: string;\n  title: string;\n  subtitle?: string;\n  value?: string;\n  trailing?: ReactNode;\n}\n\ninterface TableProps {\n  rows: TableRow[];\n  onPressRow?: (id: string) => void;\n  emptyText?: string;\n}",
+    "example": "<Table rows={rows.map((r) => ({ ...r, trailing: <Badge label={r.status[0]} tone={r.status[1]} /> }))} onPressRow={() => {}} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Tabs",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "Accessible tabs: arrow keys move between tabs, Home/End jump to the ends.",
+    "file": "web/src/components/Tabs.tsx",
+    "props": "interface TabItem {\n  id: string;\n  label: string;\n  content: ReactNode;\n}\n\ninterface TabsProps {\n  items: TabItem[];\n  defaultValue?: string;\n  value?: string;\n  onChange?: (id: string) => void;\n  label: string;\n  className?: string;\n}",
+    "example": "<Tabs\n  label=\"Invoice views\"\n  items={[\n    { id: \"all\", label: \"All\", content: <p className=\"text-base text-muted\">All 4 invoices in December.</p> },\n    { id: \"open\", label: \"Open\", content: <p className=\"text-base text-muted\">2 invoices waiting for payment.</p> },\n    { id: \"paid\", label: \"Paid\", content: <p className=\"text-base text-muted\">1 invoice paid.</p> },\n  ]}\n/>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Segmented tabs, announced as a tab list with the selected tab.",
+    "file": "mobile/src/components/Tabs.tsx",
+    "props": "interface TabItem {\n  id: string;\n  label: string;\n  content: ReactNode;\n}\n\ninterface TabsProps {\n  items: TabItem[];\n  defaultValue?: string;\n  value?: string;\n  onChange?: (id: string) => void;\n}",
+    "example": "<Tabs items={[\n  { id: \"all\", label: \"All\", content: <Table rows={rows.map((r) => ({ ...r, trailing: <Badge label={r.status[0]} tone={r.status[1]} /> }))} onPressRow={() => {}} /> },\n  { id: \"open\", label: \"Open\", content: <Text style={{ color: c.muted }}>2 open</Text> },\n  { id: \"paid\", label: \"Paid\", content: <Text style={{ color: c.muted }}>1 paid</Text> },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "TagInput",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Type and press Enter (or comma) to add a tag; Backspace in an empty box removes the last one.",
+    "file": "web/src/components/TagInput.tsx",
+    "props": "interface TagInputProps {\n  label: string;\n  tags: string[];\n  onChange: (tags: string[]) => void;\n  placeholder?: string;\n  /** Suggestions shown as quick-add chips. */\n  suggestions?: string[];\n  max?: number;\n  hint?: string;\n  className?: string;\n}",
+    "example": "<TagInput label=\"Tags\" tags={tags} onChange={setTags} suggestions={[\"Catering\", \"Recurring\", \"Rush\"]} max={5} hint=\"Press Enter or comma to add. Up to 5.\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Type and tap \"return\" (or a comma) to add; tap a tag's ✕ to remove.",
+    "file": "mobile/src/components/TagInput.tsx",
+    "props": "interface TagInputProps {\n  label: string;\n  tags: string[];\n  onChange: (tags: string[]) => void;\n  suggestions?: string[];\n  max?: number;\n  placeholder?: string;\n}",
+    "example": "<TagInput label=\"Tags\" tags={tags} onChange={setTags} suggestions={[\"Catering\", \"Recurring\", \"Rush\"]} max={5} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Textarea",
+  "category": "forms",
+  "platforms": {
+   "web": {
+    "summary": "Multi-line text field, e.g. invoice notes.",
+    "file": "web/src/components/Textarea.tsx",
+    "props": "interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {\n  label: string;\n  hint?: string;\n  error?: string;\n  /** Shows \"120 / 500\" and stops typing at the limit. */\n  maxLength?: number;\n}",
+    "example": "<Textarea label=\"Notes for the client\" placeholder=\"Thanks for your business!\" maxLength={280} hint=\"Printed at the bottom of the invoice.\" />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Multi-line text field, e.g. invoice notes.",
+    "file": "mobile/src/components/Textarea.tsx",
+    "props": "interface TextareaProps extends Omit<TextInputProps, \"style\" | \"multiline\"> {\n  label: string;\n  hint?: string;\n  error?: string;\n  /** Shows \"120 / 500\" and stops typing at the limit. */\n  maxLength?: number;\n  minLines?: number;\n}",
+    "example": "<Textarea label=\"Notes for the client\" placeholder=\"Thanks for your business!\" maxLength={280} minLines={3} hint=\"Printed at the bottom of the invoice.\" />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Timeline",
+  "category": "data display",
+  "platforms": {
+   "web": {
+    "summary": "Activity history, newest last by default: Created → Sent → Viewed → Paid.",
+    "file": "web/src/components/Timeline.tsx",
+    "props": "interface TimelineEvent {\n  title: string;\n  /** e.g. \"Dec 14, 2:10 PM\" */\n  time: string;\n  /** Machine-readable time for <time>, e.g. \"2026-12-14T14:10\". */\n  datetime?: string;\n  detail?: string;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}",
+    "example": "<Timeline events={[\n  { title: \"Created\", time: \"Dec 12, 9:04 AM\", datetime: \"2026-12-12T09:04\" },\n  { title: \"Sent to Harbor Bakery\", time: \"Dec 12, 9:05 AM\", datetime: \"2026-12-12T09:05\", detail: \"by email\" },\n  { title: \"Viewed\", time: \"Dec 13, 6:41 PM\", datetime: \"2026-12-13T18:41\", detail: \"2 times\" },\n  { title: \"Reminder sent\", time: \"Dec 20, 9:00 AM\", datetime: \"2026-12-20T09:00\", tone: \"warning\", detail: \"automatic\" },\n  { title: \"Paid $1,240.00\", time: \"Dec 21, 11:18 AM\", datetime: \"2026-12-21T11:18\", tone: \"success\", detail: \"card\" },\n]} />",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Activity history: Created → Sent → Viewed → Paid.",
+    "file": "mobile/src/components/Timeline.tsx",
+    "props": "interface TimelineEvent {\n  title: string;\n  time: string;\n  detail?: string;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}",
+    "example": "<Timeline events={[\n  { title: \"Created\", time: \"Dec 12, 9:04 AM\" },\n  { title: \"Sent to Harbor Bakery\", time: \"Dec 12, 9:05 AM\", detail: \"by email\" },\n  { title: \"Viewed\", time: \"Dec 13, 6:41 PM\", detail: \"2 times\" },\n  { title: \"Reminder sent\", time: \"Dec 20, 9:00 AM\", tone: \"warning\", detail: \"automatic\" },\n  { title: \"Paid $1,240.00\", time: \"Dec 21, 11:18 AM\", tone: \"success\", detail: \"card\" },\n]} />",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "ToastProvider",
+  "category": "feedback",
+  "platforms": {
+   "web": {
+    "summary": "Wrap your app once. Toasts are announced politely to screen readers.",
+    "file": "web/src/components/Toast.tsx",
+    "props": "type ToastTone = \"neutral\" | \"success\" | \"danger\";",
+    "example": "<ToastProvider>\n  <Showcase />\n</ToastProvider>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Wrap your app once, inside ThemeProvider. Toasts sit at the bottom of the screen.",
+    "file": "mobile/src/components/Toast.tsx",
+    "props": "type ToastTone = \"neutral\" | \"success\" | \"danger\";",
+    "example": "<ToastProvider>\n  {screen === 5 ? <AccountScreen /> : screen === 4 ? <BillingScreen /> : screen === 3 ? <EditorScreen /> : screen === 2 ? <ClientsScreen /> : <Screen startDialog={dialog} startToast={toast} />}\n</ToastProvider>",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ },
+ {
+  "name": "Tooltip",
+  "category": "overlays",
+  "platforms": {
+   "web": {
+    "summary": "Shows on hover and on keyboard focus; Escape hides it. Phones get it on long-press focus only, so keep it optional info.",
+    "file": "web/src/components/Tooltip.tsx",
+    "props": "interface TooltipProps {\n  /** Short extra info. Never put essential info only in a tooltip. */\n  content: string;\n  /** One focusable element, e.g. a Button or an icon button. */\n  children: ReactElement;\n  side?: \"top\" | \"bottom\";\n  className?: string;\n}",
+    "example": "<Tooltip content=\"Added each month an invoice stays unpaid.\">\n  <button type=\"button\" aria-label=\"About late fees\" className=\"inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-xs font-semibold text-muted hover:text-text focus-visible:ring-2 focus-visible:ring-accent outline-none\">i</button>\n</Tooltip>",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "useCommandShortcut",
+  "category": "navigation",
+  "platforms": {
+   "web": {
+    "summary": "Calls onOpen when the user presses ⌘K (Mac) or Ctrl+K.",
+    "file": "web/src/components/CommandPalette.tsx",
+    "props": "interface Command {\n  id: string;\n  label: string;\n  /** Group heading, e.g. \"Go to\" or \"Create\". */\n  group?: string;\n  /** Keyboard hint shown on the right, e.g. \"N\". */\n  shortcut?: string;\n  keywords?: string[];\n  run: () => void;\n}",
+    "example": "",
+    "importFrom": "./components (copy web/src/components into your app)"
+   }
+  }
+ },
+ {
+  "name": "useToast",
+  "category": "feedback",
+  "platforms": {
+   "web": {
+    "summary": "const toast = useToast(); toast.show({ title: \"Invoice sent\", tone: \"success\" })",
+    "file": "web/src/components/Toast.tsx",
+    "props": "type ToastTone = \"neutral\" | \"success\" | \"danger\";",
+    "example": "",
+    "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "native": {
+    "summary": "Returns { show } for showing a toast: show({ title, description?, tone? }). Use inside ToastProvider.",
+    "file": "mobile/src/components/Toast.tsx",
+    "props": "type ToastTone = \"neutral\" | \"success\" | \"danger\";",
+    "example": "",
+    "importFrom": "./frogicornz (copy mobile/src into your app)"
+   }
+  }
+ }
+]
