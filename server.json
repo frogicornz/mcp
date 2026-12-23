@@ -3,13 +3,13 @@
   "name": "io.github.frogicornz/mcp",
   "title": "Frogicornz UI kit",
   "description": "Look up Frogicornz React + Tailwind and React Native components, props, examples and design rules.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://frogicornz.com/mcp/",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@frogicornz/mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },

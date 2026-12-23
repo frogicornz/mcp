@@ -1,6 +1,6 @@
 {
   "name": "@frogicornz/mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "MCP server for the Frogicornz UI kit: lets Claude Code, Cursor and other AI agents look up components, props, examples and design rules.",
   "type": "module",
   "bin": {
