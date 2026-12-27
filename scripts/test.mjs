@@ -29,6 +29,8 @@ if (existsSync(join(here, "..", "..", "..", "mobile"))) check("source from kit d
 else check("source hint without kit", src.includes("FROGICORNZ_KIT_DIR"));
 const fb = await call("get_component", { name: "Badge" });
 check("free component shows public shadcn install", fb.includes("npx shadcn@latest add https://frogicornz.com/r/badge.json"));
+const fd = await call("get_component", { name: "Dialog" });
+check("newly free component uses public registry", fd.includes("https://frogicornz.com/r/dialog.json"));
 const pk = await call("get_component", { name: "DataTable" });
 check("paid component shows kit registry install", pk.includes("registry/data-table.json"));
 const bad = await call("get_component", { name: "Buton" });
