@@ -43,6 +43,16 @@ claude mcp add frogicornz -e FROGICORNZ_KIT_DIR=/path/to/frogicornz -- npx -y @f
 
 Then ask your agent, for example: *"Using Frogicornz, build an invoices page with a searchable, sortable table, status badges and a New invoice button."*
 
+## Install components with the shadcn CLI
+
+`get_component` also returns the install command. The 15 free components install from the public registry:
+
+```sh
+npx shadcn@latest add https://frogicornz.com/r/button.json
+```
+
+Kit owners install the rest from the kit's `registry/` folder. Details: https://frogicornz.com/shadcn/
+
 ## Develop
 ```bash
 npm install
