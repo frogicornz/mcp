@@ -62,7 +62,7 @@ const server = new McpServer(
   }
 );
 
-const FREE_WEB = new Set(["Alert", "Avatar", "Badge", "Button", "Card", "Checkbox", "EmptyState", "Input", "Progress", "RadioGroup", "Select", "Skeleton", "Switch", "Tabs", "Textarea"]);
+const FREE_WEB = new Set(["Alert", "Avatar", "Badge", "Button", "Card", "Checkbox", "EmptyState", "Input", "Progress", "RadioGroup", "Select", "Skeleton", "Switch", "Tabs", "Textarea", "Table", "Dialog", "Toast", "DatePicker", "Pagination", "SearchField", "Menu", "Tooltip", "Breadcrumbs", "Accordion", "Popover", "SegmentedControl", "Steps", "QuantityInput", "DetailList"]);
 
 server.registerTool(
   "list_components",
