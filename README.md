@@ -45,7 +45,7 @@ Then ask your agent, for example: *"Using Frogicornz, build an invoices page wit
 
 ## Install components with the shadcn CLI
 
-`get_component` also returns the install command. The 15 free components install from the public registry:
+`get_component` also returns the install command. The 30 free components install from the public registry:
 
 ```sh
 npx shadcn@latest add https://frogicornz.com/r/button.json
