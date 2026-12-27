@@ -62,6 +62,8 @@ const server = new McpServer(
   }
 );
 
+const FREE_WEB = new Set(["Alert", "Avatar", "Badge", "Button", "Card", "Checkbox", "EmptyState", "Input", "Progress", "RadioGroup", "Select", "Skeleton", "Switch", "Tabs", "Textarea"]);
+
 server.registerTool(
   "list_components",
   {
@@ -118,6 +120,18 @@ server.registerTool(
     let out = `# ${c.name} (${platform === "web" ? "React + Tailwind" : "React Native"})\n\n${p.summary}\n\nImport: import { ${c.name} } from "${p.importFrom}"\nFile in the kit: ${p.file}\n`;
     if (p.props) out += `\n## Props\n\`\`\`ts\n${p.props}\n\`\`\`\n`;
     if (p.example) out += `\n## Example\n\`\`\`tsx\n${p.example}\n\`\`\`\n`;
+    if (platform === "web") {
+      const slug = c.name.replace(/(?<!^)(?=[A-Z])/g, "-").toLowerCase();
+      const free = FREE_WEB.has(c.name);
+      out += `\n## Install with the shadcn CLI\n`;
+      if (free) {
+        out += `Free (MIT):\n\`\`\`sh\nnpx shadcn@latest add https://frogicornz.com/r/${slug}.json\n\`\`\`\nThis also adds the Frogicornz theme. Then import from "@/components/ui/fz-${slug}" and, on Tailwind v4, add @import "./frogicornz.css"; after @import "tailwindcss"; (details: https://frogicornz.com/shadcn/).\n`;
+      } else {
+        out += kitDir
+          ? `From the user's kit:\n\`\`\`sh\nnpx shadcn@latest add ${join(kitDir, "registry", "theme.json")} ${join(kitDir, "registry", slug + ".json")}\n\`\`\`\nThen import from "@/components/ui/fz-${slug}".\n`
+          : `Part of the paid kit (https://frogicornz.com). With the kit unzipped: npx shadcn@latest add ./frogicornz/registry/${slug}.json\n`;
+      }
+    }
     const other = platform === "web" ? "native" : "web";
     if (c.platforms[other]) out += `\nAlso available for ${other === "web" ? "web (React + Tailwind)" : "React Native"}.\n`;
     if (includeSource) {
