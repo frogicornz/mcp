@@ -16,7 +16,9 @@ const rules = readFileSync(join(here, "..", "data", "rules.md"), "utf8");
 const VERSION = JSON.parse(readFileSync(join(here, "..", "package.json"), "utf8")).version;
 const kitDir = process.env.FROGICORNZ_KIT_DIR ? resolve(process.env.FROGICORNZ_KIT_DIR) : null;
 
-const Platform = z.enum(["web", "native"]);
+const Platform = z.enum(["web", "native", "vue", "svelte"]);
+const LABEL = { web: "React + Tailwind", native: "React Native", vue: "Vue 3 + Tailwind (add-on)", svelte: "Svelte 5 + Tailwind (add-on)" };
+const FENCE = { web: "tsx", native: "tsx", vue: "vue", svelte: "svelte" };
 const text = (t) => ({ content: [{ type: "text", text: t }] });
 const find = (name) => catalog.find((c) => c.name.toLowerCase() === String(name).toLowerCase());
 const words = (s) => String(s).replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
@@ -56,7 +58,7 @@ const server = new McpServer(
   { name: "frogicornz", version: VERSION },
   {
     instructions:
-      "Frogicornz is a UI kit for business apps (React + Tailwind and React Native). Before building UI, call get_design_rules once, " +
+      "Frogicornz is a UI kit for business apps (React + Tailwind and React Native, with Vue 3 and Svelte 5 add-ons). Pass platform vue or svelte when the project uses those. Before building UI, call get_design_rules once, " +
       "then use search_components or list_components to pick components and get_component for exact props and an example. " +
       "Prefer Frogicornz components over custom markup and only use the kit's tokens for color and spacing.",
   }
@@ -68,7 +70,7 @@ server.registerTool(
   "list_components",
   {
     title: "List Frogicornz components",
-    description: "List every Frogicornz component with a one-line summary, its category and which platforms it supports (web = React + Tailwind, native = React Native). Optionally filter by platform or category.",
+    description: "List every Frogicornz component with a one-line summary, its category and which platforms it supports (web = React + Tailwind, native = React Native, vue = Vue 3 add-on, svelte = Svelte 5 add-on). Optionally filter by platform or category.",
     inputSchema: { platform: Platform.optional(), category: z.string().optional().describe("e.g. forms, data display, navigation, overlays, feedback, business, layout, actions") },
     annotations: { readOnlyHint: true },
   },
@@ -105,7 +107,7 @@ server.registerTool(
   "get_component",
   {
     title: "Get a Frogicornz component's props and example",
-    description: "Get the exact TypeScript props, a usage example and where to import a Frogicornz component from, for web (React + Tailwind) or native (React Native). If FROGICORNZ_KIT_DIR points at the user's copy of the kit, set includeSource to also return the component's source.",
+    description: "Get the exact TypeScript props, a usage example and where to import a Frogicornz component from, for web (React + Tailwind), native (React Native), vue (Vue 3) or svelte (Svelte 5). If FROGICORNZ_KIT_DIR points at the user's copy of the kit, set includeSource to also return the component's source.",
     inputSchema: { name: z.string().describe("Component name, e.g. DataTable, LineItems, Button"), platform: Platform.default("web"), includeSource: z.boolean().optional() },
     annotations: { readOnlyHint: true },
   },
@@ -117,9 +119,10 @@ server.registerTool(
     }
     const p = c.platforms[platform];
     if (!p) return text(`${c.name} is not available for ${platform}. Available: ${Object.keys(c.platforms).join(", ")}.`);
-    let out = `# ${c.name} (${platform === "web" ? "React + Tailwind" : "React Native"})\n\n${p.summary}\n\nImport: import { ${c.name} } from "${p.importFrom}"\nFile in the kit: ${p.file}\n`;
+    let out = `# ${c.name} (${LABEL[platform]})\n\n${p.summary}\n\nImport: import { ${c.name} } from "${p.importFrom}"\nFile in the kit: ${p.file}\n`;
+    if (platform === "vue" || platform === "svelte") out += `The ${platform === "vue" ? "Vue" : "Svelte"} version is a $10 add-on: https://frogicornz.com/${platform}/\n`;
     if (p.props) out += `\n## Props\n\`\`\`ts\n${p.props}\n\`\`\`\n`;
-    if (p.example) out += `\n## Example\n\`\`\`tsx\n${p.example}\n\`\`\`\n`;
+    if (p.example) out += `\n## Example\n\`\`\`${FENCE[platform]}\n${p.example}\n\`\`\`\n`;
     if (platform === "web") {
       const slug = c.name.replace(/(?<!^)(?=[A-Z])/g, "-").toLowerCase();
       const free = FREE_WEB.has(c.name);
@@ -132,12 +135,12 @@ server.registerTool(
           : `Part of the paid kit (https://frogicornz.com). With the kit unzipped: npx shadcn@latest add ./frogicornz/registry/${slug}.json\n`;
       }
     }
-    const other = platform === "web" ? "native" : "web";
-    if (c.platforms[other]) out += `\nAlso available for ${other === "web" ? "web (React + Tailwind)" : "React Native"}.\n`;
+    const others = Object.keys(c.platforms).filter((k) => k !== platform);
+    if (others.length) out += `\nAlso available for: ${others.map((k) => `${k} (${LABEL[k]})`).join(", ")}.\n`;
     if (includeSource) {
       const f = kitDir && join(kitDir, p.file);
       out += f && existsSync(f)
-        ? `\n## Source\n\`\`\`tsx\n${readFileSync(f, "utf8")}\n\`\`\`\n`
+        ? `\n## Source\n\`\`\`${FENCE[platform]}\n${readFileSync(f, "utf8")}\n\`\`\`\n`
         : `\n(Source not returned: set FROGICORNZ_KIT_DIR to the folder where you unzipped the Frogicornz kit.)\n`;
     }
     return text(out);
