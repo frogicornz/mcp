@@ -2,14 +2,14 @@
 
 Lets AI coding agents (Claude Code, Cursor, Windsurf, VS Code, Claude Desktop and any MCP client) use the [Frogicornz](https://frogicornz.com) UI kit correctly: they look up the right component, its exact props, a usage example and the kit's design rules instead of guessing.
 
-Frogicornz: 50 React + Tailwind components and 50 React Native components for business apps (invoices, billing, data tables, kanban, calendar, settings), in five tested styles.
+Frogicornz: 50 components each for React + Tailwind, React Native, Vue 3 and Svelte 5 (the Vue and Svelte versions are $10 add-ons), for business apps (invoices, billing, data tables, kanban, calendar, settings), in five tested styles.
 
 ## Tools
 
 | Tool | What it does |
 |---|---|
 | `search_components` | Find components for a need in plain words ("invoice with tax", "bottom navigation on mobile") |
-| `list_components` | Everything, filterable by platform (`web`, `native`) and category |
+| `list_components` | Everything, filterable by platform (`web`, `native`, `vue`, `svelte`) and category |
 | `get_component` | Props (TypeScript), a usage example and import path; optionally the source from your copy of the kit |
 | `get_design_rules` | Tokens only, one primary button per view, money and status conventions, accessibility rules |
 | `get_theme_tokens` | Spacing, type, radius, motion and the colors of each style (ledger, linen, night, mint, studio) |

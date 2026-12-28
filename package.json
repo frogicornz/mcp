@@ -1,7 +1,7 @@
 {
   "name": "@frogicornz/mcp",
-  "version": "0.1.4",
-  "description": "MCP server for the Frogicornz UI kit: lets Claude Code, Cursor and other AI agents look up components, props, examples and design rules.",
+  "version": "0.1.5",
+  "description": "MCP server for the Frogicornz UI kit (React + Tailwind, React Native, Vue 3, Svelte 5): lets Claude Code, Cursor and other AI agents look up components, props, examples and design rules.",
   "type": "module",
   "bin": {
     "frogicornz-mcp": "src/server.mjs"
@@ -29,7 +29,9 @@
     "react-native",
     "claude-code",
     "cursor",
-    "design-system"
+    "design-system",
+    "vue",
+    "svelte"
   ],
   "homepage": "https://frogicornz.com/mcp/",
   "license": "MIT",
