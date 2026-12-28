@@ -98,8 +98,44 @@ for (const [platform, cfg] of Object.entries(PLATFORMS)) {
     }
   }
 }
+// Vue 3 and Svelte 5 add-ons: single-file components.
+const SFC = {
+  vue: { dir: join(kit, "vue/src/components"), ext: ".vue", demo: join(kit, "vue/demo/App.vue"), importFrom: "./components/fz (copy vue/src/components into your app)" },
+  svelte: { dir: join(kit, "svelte/src/components"), ext: ".svelte", demo: join(kit, "svelte/demo/App.svelte"), importFrom: "$lib/fz (copy svelte/src/components into your app)" },
+};
+function sfcProps(src, platform) {
+  const out = exportedTypes(src);
+  if (platform === "vue") {
+    const m = /defineProps<([\s\S]*?)>\(\)/.exec(src);
+    if (m) out.push(`props: ${m[1].trim()}`);
+    for (const d of src.match(/const \w+ = define(?:Model|Emits)[^\n]*/g) ?? []) out.push(d.replace(/^const \w+ = /, ""));
+  } else {
+    const m = /let \{[\s\S]*?\}:\s*([\s\S]*?)\s*=\s*\$props\(\);/.exec(src);
+    if (m) out.push(`props: ${m[1].trim()}`);
+    const b = src.match(/(\w+) = \$bindable/g);
+    if (b) out.push(`bindable: ${b.map((x) => x.split(" ")[0]).join(", ")}`);
+  }
+  return out.join("\n\n");
+}
+for (const [platform, cfg] of Object.entries(SFC)) {
+  if (!existsSync(cfg.dir)) continue;
+  const demo = existsSync(cfg.demo) ? readFileSync(cfg.demo, "utf8") : "";
+  for (const file of readdirSync(cfg.dir).filter((f) => f.endsWith(cfg.ext))) {
+    const name = file.slice(0, -cfg.ext.length);
+    const src = readFileSync(join(cfg.dir, file), "utf8");
+    const doc = /\/\*\*([\s\S]*?)\*\//.exec(src);
+    const entry = (catalog[name] ??= { name, category: CATEGORY[name] ?? "other", platforms: {} });
+    entry.platforms[platform] = {
+      summary: doc ? doc[1].split("\n").map((l) => l.replace(/^\s*\*\s?/, "")).join(" ").replace(/\s+/g, " ").trim() : "",
+      file: `${platform}/src/components/${file}`,
+      props: sfcProps(src, platform),
+      example: usage(demo, name),
+      importFrom: cfg.importFrom,
+    };
+  }
+}
 const list = Object.values(catalog).sort((a, b) => a.name.localeCompare(b.name));
 writeFileSync(join(here, "..", "data", "catalog.json"), JSON.stringify(list, null, 1));
 const tokens = JSON.parse(readFileSync(join(kit, "packages/tokens/src/tokens.json"), "utf8"));
 writeFileSync(join(here, "..", "data", "tokens.json"), JSON.stringify(tokens, null, 1));
-console.log(`catalog: ${list.length} entries (${list.filter((c) => c.platforms.web).length} web, ${list.filter((c) => c.platforms.native).length} native)`);
+console.log(`catalog: ${list.length} entries (` + ["web", "native", "vue", "svelte"].map((p) => `${list.filter((c) => c.platforms[p]).length} ${p}`).join(", ") + ")");
