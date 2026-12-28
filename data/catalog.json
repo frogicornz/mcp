@@ -16,6 +16,20 @@
     "props": "interface AccordionItem {\n  title: string;\n  content: string;\n}\n\ninterface AccordionProps {\n  items: AccordionItem[];\n  multiple?: boolean;\n  defaultOpen?: number[];\n}",
     "example": "<Accordion defaultOpen={[0]} items={[\n  { title: \"When does the client get the invoice?\", content: \"Right after you press Send. They get an email with a link to pay.\" },\n  { title: \"Can I edit an invoice after sending?\", content: \"Yes. The client sees the new version the next time they open the link.\" },\n  { title: \"What happens if a card payment fails?\", content: \"You see a banner like the one above, and we try again the next day.\" },\n]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Sections that open and close, e.g. FAQs or grouped settings. Plain text goes in `content`; rich content in a slot per index: `<template #item-0>…</template>`.",
+    "file": "vue/src/components/Accordion.vue",
+    "props": "interface AccordionItem { title: string; content?: string }\n\nprops: { items: AccordionItem[]; multiple?: boolean; defaultOpen?: number[]; headingLevel?: 2 | 3 | 4 }",
+    "example": "<Accordion class=\"mt-4\" :items=\"[{ title: 'Can I change the due date?', content: 'Yes, until the client pays.' }, { title: 'Do clients need an account?', content: 'No. They pay from the email link.' }]\" :default-open=\"[0]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Sections that open and close, e.g. FAQs or grouped settings. Plain text goes in `content`; rich content in the `item` snippet, which gets the index.",
+    "file": "svelte/src/components/Accordion.svelte",
+    "props": "interface AccordionItem { title: string; content?: string }\n\nprops: { items: AccordionItem[]; multiple?: boolean; defaultOpen?: number[]; headingLevel?: 2 | 3 | 4; item?: Snippet<[number]>; class?: string }",
+    "example": "<Accordion class=\"mt-4\" items={[{ title: \"Can I change the due date?\", content: \"Yes, until the client pays.\" }, { title: \"Do clients need an account?\", content: \"No. They pay from the email link.\" }]} defaultOpen={[0]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -36,6 +50,20 @@
     "props": "interface AccountMenuProps {\n  name: string;\n  email: string;\n  avatarUri?: string;\n  items: MenuItem[];\n  onSignOut: () => void;\n}",
     "example": "<AccountMenu name=\"Alex Rivera\" email=\"alex@example.com\" onSignOut={() => toast.show({ title: \"Signed out\", description: \"Demo only.\" })}\nitems={[{ label: \"Profile\", onSelect: () => toast.show({ title: \"Profile\" }) }, { label: \"Billing\", onSelect: () => toast.show({ title: \"Billing\" }) }]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Round avatar button that opens the account menu (name, email, links, Sign out).",
+    "file": "vue/src/components/AccountMenu.vue",
+    "props": "props: { name: string; email: string; avatarSrc?: string; items: MenuItem[] }\n\ndefineEmits<{ signOut: [] }>();",
+    "example": "<AccountMenu name=\"Ian Spiri\" email=\"hello@frogicornz.com\" :items=\"[{ label: 'Settings', onSelect: () => {} }]\" @sign-out=\"() => {}\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Round avatar button that opens the account menu (name, email, links, Sign out).",
+    "file": "svelte/src/components/AccountMenu.svelte",
+    "props": "props: { name: string; email: string; avatarSrc?: string; items: MenuItem[]; onSignOut: () => void }",
+    "example": "<AccountMenu name=\"Ian Spiri\" email=\"hello@frogicornz.com\" items={[{ label: \"Settings\", onSelect: () => {} }]} onSignOut={() => {}} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -56,6 +84,20 @@
     "props": "type AlertTone = \"info\" | \"success\" | \"warning\" | \"danger\";\n\ninterface AlertProps {\n  tone?: AlertTone;\n  title: string;\n  children?: string;\n  action?: ReactNode;\n  onDismiss?: () => void;\n}",
     "example": "<Alert tone=\"danger\" title=\"Card payment failed for INV-1039\" onDismiss={() => setAlert(false)}\n  action={<Button title=\"Retry payment\" variant=\"secondary\" size=\"sm\" onPress={() => { setAlert(false); toast.show({ title: \"Retrying payment\", description: \"Demo only: no card is charged.\" }); }} />}>\n  Greenline Landscaping's card was declined. We'll try again tomorrow.\n</Alert>",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "A message that stays on the page until it's fixed or dismissed (unlike a Toast). Warnings and errors are announced to screen readers right away. Slots: default (body), `action`. Listen to `@dismiss` to show a dismiss button.",
+    "file": "vue/src/components/Alert.vue",
+    "props": "type AlertTone = \"info\" | \"success\" | \"warning\" | \"danger\";\n\nprops: { tone?: AlertTone; title: string; dismissible?: boolean }\n\ndefineEmits<{ dismiss: [] }>();",
+    "example": "<Alert tone=\"warning\" title=\"INV-1039 is 3 days overdue\" dismissible>Greenline Landscaping owes $1,950.00.<template #action><Button size=\"sm\" variant=\"secondary\">Send reminder</Button></template></Alert>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "A message that stays on the page until it's fixed or dismissed (unlike a Toast). Warnings and errors are announced to screen readers right away. Snippets: children (body), `action`. Pass `onDismiss` to show a dismiss button.",
+    "file": "svelte/src/components/Alert.svelte",
+    "props": "type AlertTone = \"info\" | \"success\" | \"warning\" | \"danger\";\n\nprops: { tone?: AlertTone; title: string; onDismiss?: () => void; children?: Snippet; action?: Snippet; class?: string }",
+    "example": "<Alert tone=\"warning\" title=\"INV-1039 is 3 days overdue\" onDismiss={() => (alertShown = false)}>\n  Greenline Landscaping owes $1,950.00.\n  {#snippet action()}<Button size=\"sm\" variant=\"secondary\">Send reminder</Button>{/snippet}\n</Alert>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -76,6 +118,20 @@
     "props": "interface AuthFormProps {\n  mode: \"sign-in\" | \"sign-up\";\n  onModeChange: (m: \"sign-in\" | \"sign-up\") => void;\n  onSubmit: (d: { name?: string; email: string; password: string }) => Promise<string | void> | string | void;\n  onForgotPassword?: () => void;\n  brand?: string;\n}",
     "example": "<AuthForm mode={mode} onModeChange={setMode} brand=\"Frogicornz\" onForgotPassword={() => toast.show({ title: \"Reset link sent\", description: \"Demo only.\" })}\nonSubmit={async ({ email, password }) => { await new Promise((r) => setTimeout(r, 600)); if (mode === \"sign-in\" && password !== \"frogicornz\") return \"That email and password don't match. (Demo password: frogicornz)\"; toast.show({ title: mode === \"sign-in\" ? `Signed in as ${email}` : \"Account created\", tone: \"success\" }); }} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Sign-in and sign-up card with inline checks. `v-model:mode` switches between them. `submit` returns an error message to show, or nothing on success; wire it to your auth provider. `@forgot-password` shows the link.",
+    "file": "vue/src/components/AuthForm.vue",
+    "props": "type AuthMode = \"sign-in\" | \"sign-up\";\n\ntype AuthSubmit = (data: { name?: string; email: string; password: string }) => Promise<string | void> | string | void;\n\nprops: { submit: AuthSubmit; brand?: string; showForgot?: boolean }\n\ndefineModel<AuthMode>(\"mode\", { default: \"sign-in\" });\n\ndefineEmits<{ forgotPassword: [] }>();",
+    "example": "<AuthForm v-model:mode=\"mode\" :submit=\"fakeSubmit\" brand=\"Ledgerly\" show-forgot />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Sign-in and sign-up card with inline checks. bind:mode switches between them. `submit` returns an error message, or nothing on success.",
+    "file": "svelte/src/components/AuthForm.svelte",
+    "props": "type AuthMode = \"sign-in\" | \"sign-up\";\n\ntype AuthSubmit = (data: { name?: string; email: string; password: string }) => Promise<string | void> | string | void;\n\nprops: { submit: AuthSubmit; brand?: string; onForgotPassword?: () => void; mode?: AuthMode; class?: string }\n\nbindable: mode",
+    "example": "<AuthForm bind:mode submit={fakeSubmit} brand=\"Ledgerly\" onForgotPassword={() => {}} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -96,6 +152,20 @@
     "props": "interface AvatarProps {\n  name: string;\n  /** Photo URL. Initials show when missing or it fails to load. */\n  uri?: string;\n  size?: \"sm\" | \"md\" | \"lg\";\n  /** Hide from screen readers when the name is already shown next to it. */\n  decorative?: boolean;\n}",
     "example": "<Avatar name={x.name} decorative />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Photo, or initials when there's no photo or it fails to load. `decorative` hides it from screen readers when the name is shown next to it.",
+    "file": "vue/src/components/Avatar.vue",
+    "props": "props: { name: string; src?: string; size?: \"sm\" | \"md\" | \"lg\"; decorative?: boolean }",
+    "example": "<Avatar name=\"Harbor Bakery\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Photo, or initials when there's no photo or it fails to load. `decorative` hides it from screen readers when the name is shown next to it.",
+    "file": "svelte/src/components/Avatar.svelte",
+    "props": "props: { name: string; src?: string; size?: \"sm\" | \"md\" | \"lg\"; decorative?: boolean; class?: string }",
+    "example": "<Avatar name=\"Harbor Bakery\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -116,6 +186,20 @@
     "props": "type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\";\n\ninterface BadgeProps {\n  label: string;\n  tone?: BadgeTone;\n  dot?: boolean;\n}",
     "example": "<Badge label={r.status[0]} tone={r.status[1]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Small status label. The text carries the meaning; color only reinforces it.",
+    "file": "vue/src/components/Badge.vue",
+    "props": "type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\";\n\nprops: { tone?: BadgeTone; dot?: boolean }",
+    "example": "<Badge :tone=\"tone[row.status]\">{{ row.status }}</Badge>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Small status label. The text carries the meaning; color only reinforces it.",
+    "file": "svelte/src/components/Badge.svelte",
+    "props": "type BadgeTone = \"neutral\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"accent\";\n\nprops: { tone?: BadgeTone; dot?: boolean; class?: string; children?: Snippet }",
+    "example": "<Badge tone={tone[row.status]}>{row.status}</Badge>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -136,6 +220,20 @@
     "props": "interface BarDatum {\n  label: string;\n  value: number;\n}\n\ninterface BarChartProps {\n  title: string;\n  data: BarDatum[];\n  format?: (v: number) => string;\n  highlight?: number;\n  height?: number;\n}",
     "example": "<BarChart title={range === \"week\" ? \"Paid, by day\" : range === \"month\" ? \"Paid, by month\" : \"Paid, by year\"} data={CHART[range]} format={kfmt} highlight={CHART[range].length - (range === \"week\" ? 4 : 1)} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Simple vertical bar chart with no chart library. Hover a bar to see its value. Screen readers get a real table of the same numbers. `format` formats values, e.g. money; `highlight` marks one bar.",
+    "file": "vue/src/components/BarChart.vue",
+    "props": "interface BarDatum { label: string; value: number }\n\nprops: { title: string; data: BarDatum[]; format?: (v: number) => string; highlight?: number; height?: number }",
+    "example": "<BarChart title=\"Paid per month\" :data=\"[{ label: 'Jul', value: 8200 }, { label: 'Aug', value: 9100 }, { label: 'Sep', value: 7600 }, { label: 'Oct', value: 11200 }, { label: 'Nov', value: 10400 }, { label: 'Dec', value: 12900 }]\" :highlight=\"5\" :format=\"(v: number) => '$' + Math.round(v / 1000) + 'k'\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Simple vertical bar chart with no chart library. Hover a bar to see its value. Screen readers get a real table of the same numbers.",
+    "file": "svelte/src/components/BarChart.svelte",
+    "props": "interface BarDatum { label: string; value: number }\n\nprops: { title: string; data: BarDatum[]; format?: (v: number) => string; highlight?: number; height?: number; class?: string }",
+    "example": "<BarChart title=\"Paid per month\" data={[{ label: \"Jul\", value: 8200 }, { label: \"Aug\", value: 9100 }, { label: \"Sep\", value: 7600 }, { label: \"Oct\", value: 11200 }, { label: \"Nov\", value: 10400 }, { label: \"Dec\", value: 12900 }]} highlight={5} format={(v) => \"$\" + Math.round(v / 1000) + \"k\"} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -149,6 +247,20 @@
     "props": "interface Crumb {\n  label: string;\n  /** Leave out for the current page (always the last crumb). */\n  href?: string;\n}",
     "example": "<Breadcrumbs items={[{ label: \"Invoices\", href: \"#invoices\" }, { label: \"INV-1044\" }]} />",
     "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "vue": {
+    "summary": "Shows where you are: Invoices / INV-1042. The last item is the current page (leave out its href).",
+    "file": "vue/src/components/Breadcrumbs.vue",
+    "props": "interface Crumb { label: string; href?: string }\n\nprops: { items: Crumb[] }",
+    "example": "<Breadcrumbs :items=\"[{ label: 'Kit', href: '#' }, { label: 'Vue 3' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Shows where you are: Invoices / INV-1042. The last item is the current page (leave out its href).",
+    "file": "svelte/src/components/Breadcrumbs.svelte",
+    "props": "interface Crumb { label: string; href?: string }\n\nprops: { items: Crumb[]; class?: string }",
+    "example": "<Breadcrumbs items={[{ label: \"Kit\", href: \"#\" }, { label: \"Svelte 5\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -169,6 +281,20 @@
     "props": "type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n\ninterface ButtonProps extends Omit<PressableProps, \"children\" | \"style\"> {\n  title: string;\n  variant?: ButtonVariant;\n  size?: \"sm\" | \"md\" | \"lg\";\n  loading?: boolean;\n  fullWidth?: boolean;\n}",
     "example": "<Button title=\"Send invoice\" disabled={!emailOk} onPress={() => setOpen(true)} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Primary action control. Use one primary button per view.",
+    "file": "vue/src/components/Button.vue",
+    "props": "type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n\ntype ButtonSize = \"sm\" | \"md\" | \"lg\";\n\nprops: { variant?: ButtonVariant; size?: ButtonSize; loading?: boolean; disabled?: boolean; type?: \"button\" | \"submit\" | \"reset\" }",
+    "example": "<Button variant=\"secondary\" @click=\"cmd = true\">Search ⌘K</Button>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Primary action control. Use one primary button per view.",
+    "file": "svelte/src/components/Button.svelte",
+    "props": "type ButtonVariant = \"primary\" | \"secondary\" | \"ghost\" | \"danger\";\n\ntype ButtonSize = \"sm\" | \"md\" | \"lg\";\n\nprops: HTMLButtonAttributes & { variant?: ButtonVariant; size?: ButtonSize; loading?: boolean; children?: Snippet }",
+    "example": "<Button variant=\"secondary\" onclick={() => (cmd = true)}>Search ⌘K</Button>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -189,6 +315,20 @@
     "props": "interface CalendarEvent {\n  date: string;\n  title: string;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}\n\ninterface CalendarProps {\n  events: CalendarEvent[];\n  selected: string;\n  onSelect: (date: string) => void;\n}",
     "example": "<Calendar events={events} selected={day} onSelect={setDay} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Month view with event dots. A real grid: arrow keys move by day and week, Page Up/Down change month, Enter selects. v-model is the selected date \"YYYY-MM-DD\"; initialMonth \"YYYY-MM\" defaults to its month.",
+    "file": "vue/src/components/Calendar.vue",
+    "props": "interface CalendarEvent { date: string; title: string; tone?: \"default\" | \"success\" | \"warning\" | \"danger\" }\n\nprops: { events: CalendarEvent[]; initialMonth?: string }\n\ndefineModel<string>({ required: true });",
+    "example": "<Calendar v-model=\"day\" initial-month=\"2027-01\" :events=\"[{ date: '2027-01-14', title: 'Roof job' }, { date: '2027-01-20', title: 'Invoice due', tone: 'warning' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Month view with event dots. A real grid: arrow keys move by day and week, Page Up/Down change month, Enter selects. bind:selected is \"YYYY-MM-DD\".",
+    "file": "svelte/src/components/Calendar.svelte",
+    "props": "interface CalendarEvent { date: string; title: string; tone?: \"default\" | \"success\" | \"warning\" | \"danger\" }\n\nprops: { events: CalendarEvent[]; initialMonth?: string; selected: string; class?: string }\n\nbindable: selected",
+    "example": "<Calendar bind:selected={day} initialMonth=\"2027-01\" events={[{ date: \"2027-01-14\", title: \"Roof job\" }, { date: \"2027-01-20\", title: \"Invoice due\", tone: \"warning\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -209,6 +349,20 @@
     "props": "interface CardProps extends ViewProps {\n  title?: string;\n  description?: string;\n  action?: ReactNode;\n  footer?: ReactNode;\n}",
     "example": "<Card title=\"New invoice\" description=\"Sample form\">\n  <View style={{ gap: 14 }}>\n    <Input label=\"Client name\" placeholder=\"Harbor Bakery\" hint=\"Shown on the invoice.\" value={client} onChangeText={setClient} />\n    <Input label=\"Email\" value={email} onChangeText={setEmail} keyboardType=\"email-address\" autoCapitalize=\"none\" error={emailOk ? undefined : \"Enter a full email address.\"} />\n    <Select label=\"Payment terms\" value={terms} onChange={setTerms} options={[{ value: \"0\", label: \"Due on receipt\" }, { value: \"15\", label: \"Net 15 (due in 15 days)\" }, { value: \"30\", label: \"Net 30 (due in 30 days)\" }]} />\n    <Checkbox label=\"Send a reminder\" description=\"3 days before the due date\" checked={remind} onChange={setRemind} />\n    <Checkbox label=\"Attach PDF\" checked={pdf} onChange={setPdf} />\n  </View>\n</Card>",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Surface for grouping related content. Slots: default, `action` (header right side), `footer`.",
+    "file": "vue/src/components/Card.vue",
+    "props": "props: { title?: string; description?: string; as?: \"div\" | \"section\" | \"article\" }",
+    "example": "<Card title=\"Invoices\" description=\"This quarter\">\n  <template #action><Toaster /></template>\n  <Tabs v-model=\"tab\" label=\"Invoice filter\" :items=\"[{ id: 'all', label: 'All' }, { id: 'open', label: 'Open' }]\">\n    <template #all>\n      <Table :columns=\"cols\" :rows=\"invoices\" row-key=\"id\" caption=\"Invoices\">\n        <template #cell-amount=\"{ row }\">{{ usd(row.amount) }}</template>\n        <template #cell-status=\"{ row }\"><Badge :tone=\"tone[row.status]\">{{ row.status }}</Badge></template>\n      </Table>\n    </template>\n    <template #open><EmptyState title=\"No open invoices\" description=\"Everything is paid up.\"><template #action><Button variant=\"secondary\">New invoice</Button></template></EmptyState></template>\n  </Tabs>\n  <Pagination v-model:page=\"page\" class=\"mt-4\" :page-count=\"7\" />\n</Card>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Surface for grouping related content. Snippets: children, `action` (header right side), `footer`.",
+    "file": "svelte/src/components/Card.svelte",
+    "props": "props: { title?: string; description?: string; as?: \"div\" | \"section\" | \"article\"; class?: string; children?: Snippet; action?: Snippet; footer?: Snippet }",
+    "example": "<Card title=\"Invoices\" description=\"This quarter\">\n  {#snippet action()}<Toaster />{/snippet}\n  <Tabs bind:value={tab} label=\"Invoice filter\" items={[{ id: \"all\", label: \"All\" }, { id: \"open\", label: \"Open\" }]}>\n    {#snippet panel(id)}\n      {#if id === \"all\"}\n        <Table columns={cols} rows={invoices} rowKey=\"id\" caption=\"Invoices\" cells={{ amount: amountCell, status: statusCell }} />\n      {:else}\n        <EmptyState title=\"No open invoices\" description=\"Everything is paid up.\">{#snippet action()}<Button variant=\"secondary\">New invoice</Button>{/snippet}</EmptyState>\n      {/if}\n    {/snippet}\n  </Tabs>\n  <Pagination bind:page class=\"mt-4\" pageCount={7} />\n</Card>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -229,6 +383,20 @@
     "props": "interface CheckboxProps {\n  label: string;\n  description?: string;\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n  disabled?: boolean;\n}",
     "example": "<Checkbox label=\"Send a reminder\" description=\"3 days before the due date\" checked={remind} onChange={setRemind} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Real checkbox input (keyboard and screen-reader friendly) with a custom look. Use v-model.",
+    "file": "vue/src/components/Checkbox.vue",
+    "props": "props: { label: string; description?: string; id?: string }\n\ndefineModel<boolean>();",
+    "example": "<Checkbox v-model=\"agree\" label=\"Email a copy to me\" description=\"Sent as a PDF.\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Real checkbox input (keyboard and screen-reader friendly) with a custom look. Use bind:checked.",
+    "file": "svelte/src/components/Checkbox.svelte",
+    "props": "props: Omit<HTMLInputAttributes, \"checked\" | \"type\"> & { label: string; description?: string; checked?: boolean }\n\nbindable: checked",
+    "example": "<Checkbox bind:checked={agree} label=\"Email a copy to me\" description=\"Sent as a PDF.\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -249,6 +417,20 @@
     "props": "interface CodeInputProps {\n  label: string;\n  length?: number;\n  value: string;\n  onChange: (value: string) => void;\n  onComplete?: (value: string) => void;\n  error?: string;\n}",
     "example": "<CodeInput label=\"Enter the 6-digit code we texted you\" value={code} error={codeErr}\nonChange={(v) => { setCode(v); setCodeErr(undefined); }}\nonComplete={(v) => (v === \"123456\" ? setOk(true) : setCodeErr(\"That code didn't match. Demo code: 123456.\"))} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "One-time code boxes (e.g. 6 digits from a text or email). Pasting the whole code works, and phones offer to fill it from the message (autocomplete=\"one-time-code\"). Use v-model; `complete` fires when all digits are filled.",
+    "file": "vue/src/components/CodeInput.vue",
+    "props": "props: { label: string; length?: number; error?: string }\n\ndefineModel<string>({ default: \"\" });\n\ndefineEmits<{ complete: [value: string] }>();",
+    "example": "<CodeInput v-model=\"code\" label=\"Verification code\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "One-time code boxes (e.g. 6 digits). Pasting the whole code works; phones offer to fill it (autocomplete=\"one-time-code\"). bind:value; `onComplete` fires when full.",
+    "file": "svelte/src/components/CodeInput.svelte",
+    "props": "props: { label: string; length?: number; error?: string; value?: string; onComplete?: (v: string) => void; class?: string }\n\nbindable: value",
+    "example": "<CodeInput bind:value={code} label=\"Verification code\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -269,6 +451,20 @@
     "props": "interface ComboOption {\n  value: string;\n  label: string;\n  detail?: string;\n}\n\ninterface ComboboxProps {\n  label: string;\n  options: ComboOption[];\n  value: string | null;\n  onChange: (value: string | null) => void;\n  placeholder?: string;\n  /** Shown as the last row when nothing matches exactly. */\n  onCreate?: (text: string) => void;\n  hint?: string;\n}",
     "example": "<Combobox label=\"Client\" options={clients} value={client} onChange={setClient} hint=\"Search, or add a new client.\"\nonCreate={(name) => { const v = String(clients.length); setClients((x) => [...x, { value: v, label: name }]); setClient(v); toast.show({ title: `Added ${name}`, tone: \"success\" }); }} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Searchable select: type to filter, arrows to move, Enter to pick, Escape to close. ARIA combobox pattern (input + listbox). v-model is the chosen value (or null). Set `creatable` and listen to `@create` to offer `Add \"Acme\"` when nothing matches.",
+    "file": "vue/src/components/Combobox.vue",
+    "props": "interface ComboOption { value: string; label: string; detail?: string }\n\nprops: { label: string; options: ComboOption[]; placeholder?: string; creatable?: boolean; hint?: string }\n\ndefineModel<string | null>({ default: null });\n\ndefineEmits<{ create: [text: string] }>();",
+    "example": "<Combobox v-model=\"client\" label=\"Client\" creatable :options=\"[{ value: 'c1', label: 'Harbor Bakery', detail: 'orders@harbor.co' }, { value: 'c2', label: 'Riverside Auto' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Searchable select: type to filter, arrows to move, Enter to pick, Escape to close. ARIA combobox pattern (input + listbox). bind:value is the chosen value (or null). Pass `onCreate` to offer `Add \"Acme\"` when nothing matches.",
+    "file": "svelte/src/components/Combobox.svelte",
+    "props": "interface ComboOption { value: string; label: string; detail?: string }\n\nprops: { label: string; options: ComboOption[]; placeholder?: string; onCreate?: (text: string) => void; hint?: string; value?: string | null; class?: string }\n\nbindable: value",
+    "example": "<Combobox bind:value={client} label=\"Client\" onCreate={() => {}} options={[{ value: \"c1\", label: \"Harbor Bakery\", detail: \"orders@harbor.co\" }, { value: \"c2\", label: \"Riverside Auto\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -282,6 +478,20 @@
     "props": "interface Command {\n  id: string;\n  label: string;\n  /** Group heading, e.g. \"Go to\" or \"Create\". */\n  group?: string;\n  /** Keyboard hint shown on the right, e.g. \"N\". */\n  shortcut?: string;\n  keywords?: string[];\n  run: () => void;\n}\n\ninterface CommandPaletteProps {\n  commands: Command[];\n  open: boolean;\n  onOpenChange: (open: boolean) => void;\n  placeholder?: string;\n}",
     "example": "<CommandPalette open={palette} onOpenChange={setPalette} commands={[\n  { id: \"c1\", group: \"Create\", label: \"New invoice\", shortcut: \"N\", run: () => toast.show({ title: \"New invoice\" }) },\n  { id: \"c2\", group: \"Create\", label: \"New client\", keywords: [\"customer\"], run: () => toast.show({ title: \"New client\" }) },\n  { id: \"c3\", group: \"Go to\", label: \"Dashboard\", run: () => toast.show({ title: \"Dashboard\" }) },\n  { id: \"c4\", group: \"Go to\", label: \"Invoices\", run: () => toast.show({ title: \"Invoices\" }) },\n  { id: \"c5\", group: \"Go to\", label: \"Settings\", keywords: [\"preferences\", \"account\"], run: () => toast.show({ title: \"Settings\" }) },\n  { id: \"c6\", group: \"Help\", label: \"Contact support\", keywords: [\"help\", \"question\"], run: () => toast.show({ title: \"Support\" }) },\n]} />",
     "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "vue": {
+    "summary": "⌘K command menu: a search box over pages and actions, with grouped results and arrow-key navigation. Use v-model:open; pair with useCommandShortcut.",
+    "file": "vue/src/components/CommandPalette.vue",
+    "props": "props: { commands: Command[]; placeholder?: string }\n\ndefineModel<boolean>(\"open\", { default: false });",
+    "example": "<CommandPalette v-model:open=\"cmd\" :commands=\"commands\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "⌘K command menu: a search box over pages and actions, with grouped results and arrow-key navigation. bind:open; pair with useCommandShortcut.",
+    "file": "svelte/src/components/CommandPalette.svelte",
+    "props": "props: { commands: Command[]; placeholder?: string; open?: boolean }\n\nbindable: open",
+    "example": "<CommandPalette bind:open={cmd} {commands} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -308,6 +518,20 @@
     "props": "interface DataColumn<T> {\n  key: string;\n  header: string;\n  /** Value used for sorting and searching. */\n  value: (row: T) => string | number;\n  render?: (row: T) => ReactNode;\n  align?: \"left\" | \"right\";\n  sortable?: boolean;\n}\n\ninterface DataTableProps<T> {\n  caption: string;\n  columns: DataColumn<T>[];\n  rows: T[];\n  rowKey: (row: T) => string;\n  /** Rows per page. */\n  pageSize?: number;\n  searchLabel?: string;\n  /** Show checkboxes and report the selected keys. */\n  onSelectionChange?: (keys: string[]) => void;\n  /** Shown above the table when rows are selected, e.g. \"Send reminders\". */\n  bulkActions?: (keys: string[]) => ReactNode;\n  className?: string;\n}",
     "example": "<DataTable caption=\"All invoices\" columns={columns} rows={INVS} rowKey={(r) => r.id} pageSize={6} searchLabel=\"Search invoices\" onSelectionChange={() => {}}\nbulkActions={(keys) => <><span className=\"text-sm\">{keys.length} selected</span><Button size=\"sm\" variant=\"secondary\" onClick={() => toast.show({ title: `Reminders sent for ${keys.length} invoices`, description: \"Demo only.\" })}>Send reminders</Button></>} />",
     "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "vue": {
+    "summary": "Table with search, click-to-sort headers, paging and optional row selection. Custom cells: scoped slot `#cell-<key>=\"{ row }\"`. Set `selectable` and use `v-model:selected` for checkboxes; slot `#bulk=\"{ keys }\"` shows above the table while rows are selected (e.g. \"Send reminders\").",
+    "file": "vue/src/components/DataTable.vue",
+    "props": "interface DataColumn<R> { key: string; header: string; value: (row: R) => string | number; align?: \"left\" | \"right\"; sortable?: boolean }\n\nprops: { caption: string; columns: DataColumn<T>[]; rows: T[]; rowKey: (row: T) => string; pageSize?: number; searchLabel?: string; selectable?: boolean }\n\ndefineModel<string[]>(\"selected\", { default: () => [] });",
+    "example": "<DataTable v-model:selected=\"sel\" caption=\"All invoices\" :columns=\"dcols\" :rows=\"invoices\" :row-key=\"(r: Invoice) => r.id\" :page-size=\"4\" selectable>\n  <template #cell-amount=\"{ row }\">{{ usd((row as Invoice).amount) }}</template>\n  <template #cell-status=\"{ row }\"><Badge :tone=\"tone[(row as Invoice).status]\">{{ (row as Invoice).status }}</Badge></template>\n  <template #bulk=\"{ keys }\"><Button size=\"sm\" variant=\"secondary\">Send {{ keys.length }} reminders</Button></template>\n</DataTable>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Table with search, click-to-sort headers, paging and optional row selection. Custom cells: `cells={{ status: statusCell }}` (snippets taking the row). Set `selectable` and bind:selected for checkboxes; `bulk` snippet gets the selected keys and shows above the table (e.g. \"Send reminders\").",
+    "file": "svelte/src/components/DataTable.svelte",
+    "props": "interface DataColumn<R> { key: string; header: string; value: (row: R) => string | number; align?: \"left\" | \"right\"; sortable?: boolean }\n\nprops: { caption: string; columns: DataColumn<T>[]; rows: T[]; rowKey: (row: T) => string; pageSize?: number; searchLabel?: string; selectable?: boolean; selected?: string[];\n      cells?: Partial<Record<string, Snippet<[T]>>>; bulk?: Snippet<[string[]]>; class?: string }\n\nbindable: selected",
+    "example": "<DataTable bind:selected={sel} caption=\"All invoices\" columns={dcols} rows={invoices} rowKey={(r) => r.id} pageSize={4} selectable cells={{ amount: amountCell, status: statusCell }}>\n  {#snippet bulk(keys)}<Button size=\"sm\" variant=\"secondary\">Send {keys.length} reminders</Button>{/snippet}\n</DataTable>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -328,6 +552,20 @@
     "props": "interface DatePickerProps {\n  label: string;\n  /** \"YYYY-MM-DD\" */\n  value?: string;\n  onChange?: (value: string) => void;\n  hint?: string;\n  placeholder?: string;\n  /** Earliest allowed date, \"YYYY-MM-DD\". */\n  min?: string;\n}",
     "example": "<DatePicker label=\"Due date\" value={due} onChange={setDue} hint=\"The client sees this on the invoice.\" />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Date field using the browser's own date picker, the most reliable choice on phones and for screen readers. v-model is \"YYYY-MM-DD\".",
+    "file": "vue/src/components/DatePicker.vue",
+    "props": "props: { label: string; hint?: string; error?: string; id?: string }\n\ndefineModel<string>();",
+    "example": "<DatePicker v-model=\"due\" label=\"Due date\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Date field using the browser's own date picker, the most reliable choice on phones and for screen readers. bind:value is \"YYYY-MM-DD\".",
+    "file": "svelte/src/components/DatePicker.svelte",
+    "props": "props: Omit<HTMLInputAttributes, \"value\" | \"type\"> & { label: string; hint?: string; error?: string; value?: string }\n\nbindable: value",
+    "example": "<DatePicker bind:value={due} label=\"Due date\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -348,6 +586,20 @@
     "props": "interface Detail {\n  label: string;\n  value: string | number;\n  numeric?: boolean;\n  strong?: boolean;\n}",
     "example": "<DetailList items={[\n  { label: \"Client\", value: who?.label ?? \"—\" },\n  { label: \"Send to\", value: who?.detail ?? \"No email yet\" },\n  { label: \"Tags\", value: tags.length ? tags.join(\", \") : \"None\" },\n  { label: \"Subtotal\", value: fmt(tot.subtotal), numeric: true },\n  { label: \"Tax\", value: fmt(tot.tax), numeric: true },\n  { label: \"Total\", value: fmt(tot.total), numeric: true, strong: true },\n]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Label and value pairs, e.g. an invoice summary. Uses a real description list. Rich values: scoped slot `#value=\"{ item }\"`.",
+    "file": "vue/src/components/DetailList.vue",
+    "props": "interface Detail { label: string; value?: string | number; numeric?: boolean }\n\nprops: { items: Detail[]; columns?: 1 | 2 }",
+    "example": "<DetailList class=\"mt-4\" :columns=\"2\" :items=\"[{ label: 'Client', value: 'Harbor Bakery' }, { label: 'Total', value: '$1,240.00', numeric: true }, { label: 'Issued', value: 'Dec 8' }, { label: 'Due', value: 'Dec 22' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Label and value pairs, e.g. an invoice summary. Uses a real description list. Rich values: `valueSnippet` gets the item.",
+    "file": "svelte/src/components/DetailList.svelte",
+    "props": "interface Detail { label: string; value?: string | number; numeric?: boolean }\n\nprops: { items: Detail[]; columns?: 1 | 2; valueSnippet?: Snippet<[Detail]>; class?: string }",
+    "example": "<DetailList class=\"mt-4\" columns={2} items={[{ label: \"Client\", value: \"Harbor Bakery\" }, { label: \"Total\", value: \"$1,240.00\", numeric: true }, { label: \"Issued\", value: \"Dec 8\" }, { label: \"Due\", value: \"Dec 22\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -368,6 +620,20 @@
     "props": "interface DialogProps {\n  open: boolean;\n  onClose: () => void;\n  title: string;\n  description?: string;\n  children?: ReactNode;\n  actions?: ReactNode;\n}",
     "example": "<Dialog open={open} onClose={() => setOpen(false)} title=\"Send invoice?\" description={`${who} will receive INV-1042 for $1,240.00 at ${emailOk ? email.trim() : \"their email\"}.`}\nactions={<><Button title=\"Cancel\" variant=\"secondary\" onPress={() => setOpen(false)} /><Button title=\"Send\" loading={sending} onPress={send} /></>} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Modal dialog built on the native <dialog> element: focus is trapped, Escape closes it, and focus returns to the opener automatically. Use v-model:open. Slots: default (body), `actions` (bottom row buttons).",
+    "file": "vue/src/components/Dialog.vue",
+    "props": "props: { title: string; description?: string }\n\ndefineModel<boolean>(\"open\", { required: true });\n\ndefineEmits<{ close: [] }>();",
+    "example": "<Dialog v-model:open=\"dlg\" title=\"Void INV-1042?\" description=\"The client can no longer pay it.\">\n  <template #actions><Button variant=\"secondary\" @click=\"dlg = false\">Cancel</Button><Button variant=\"danger\" @click=\"dlg = false\">Void</Button></template>\n</Dialog>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Modal dialog built on the native <dialog> element: focus is trapped, Escape closes it, and focus returns to the opener. Use bind:open. Snippets: children (body), `actions` (bottom row buttons).",
+    "file": "svelte/src/components/Dialog.svelte",
+    "props": "props: { title: string; description?: string; open: boolean; onClose?: () => void; children?: Snippet; actions?: Snippet }\n\nbindable: open",
+    "example": "<Dialog bind:open={dlg} title=\"Void INV-1042?\" description=\"The client can no longer pay it.\">\n  {#snippet actions()}<Button variant=\"secondary\" onclick={() => (dlg = false)}>Cancel</Button><Button variant=\"danger\" onclick={() => (dlg = false)}>Void</Button>{/snippet}\n</Dialog>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -388,6 +654,20 @@
     "props": "interface EmptyStateProps {\n  title: string;\n  description?: string;\n  /** A short emoji or small icon element. */\n  icon?: ReactNode;\n  /** Usually one Button that fixes the empty state. */\n  action?: ReactNode;\n}",
     "example": "<EmptyState icon=\"🔍\" title=\"No clients match\" description={`Nothing matches \"${q}\". Check the spelling or add a new client.`}\naction={<Button title=\"Clear search\" variant=\"secondary\" onPress={() => setQ(\"\")} />} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "What to show when a list or page has nothing in it yet. Always say what to do next. Slots: `icon`, `action` (usually one Button).",
+    "file": "vue/src/components/EmptyState.vue",
+    "props": "props: { title: string; description?: string }",
+    "example": "<EmptyState title=\"No open invoices\" description=\"Everything is paid up.\"><template #action><Button variant=\"secondary\">New invoice</Button></template></EmptyState>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "What to show when a list or page has nothing in it yet. Always say what to do next. Snippets: `icon`, `action` (usually one Button).",
+    "file": "svelte/src/components/EmptyState.svelte",
+    "props": "props: { title: string; description?: string; icon?: Snippet; action?: Snippet; class?: string }",
+    "example": "<EmptyState title=\"No open invoices\" description=\"Everything is paid up.\">{#snippet action()}<Button variant=\"secondary\">New invoice</Button>{/snippet}</EmptyState>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -408,6 +688,20 @@
     "props": "interface PickedFile {\n  name: string;\n  /** Bytes. */\n  size: number;\n  uri?: string;\n}\n\ninterface FileUploadProps {\n  label: string;\n  files: PickedFile[];\n  onFilesChange: (files: PickedFile[]) => void;\n  /**\n   * Open the phone's picker and return the chosen files. Wire this to expo-document-picker or\n   * expo-image-picker in your app, so the kit itself needs no extra packages.\n   */\n  onPick: () => Promise<PickedFile[]>;\n  multiple?: boolean;\n  maxSizeMb?: number;\n  hint?: string;\n}",
     "example": "<FileUpload label=\"Attachments\" multiple maxSizeMb={5} files={files} onFilesChange={setFiles}\nhint=\"Demo: adds a sample file each tap. Up to 5 MB.\"\nonPick={async () => { const f = SAMPLE_FILES[picks % SAMPLE_FILES.length]; setPicks((n) => n + 1); return f; }} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Drop zone plus a \"Choose files\" button, with a removable list. Uploading is up to your app. v-model is the File[] list.",
+    "file": "vue/src/components/FileUpload.vue",
+    "props": "props: { label: string; accept?: string; multiple?: boolean; maxSizeMb?: number; hint?: string }\n\ndefineModel<File[]>({ default: () => [] });",
+    "example": "<FileUpload v-model=\"files\" label=\"Attachments\" multiple />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Drop zone plus a \"Choose files\" button, with a removable list. Uploading is up to your app. bind:files is the File[] list.",
+    "file": "svelte/src/components/FileUpload.svelte",
+    "props": "props: { label: string; accept?: string; multiple?: boolean; maxSizeMb?: number; hint?: string; files?: File[]; class?: string }\n\nbindable: files",
+    "example": "<FileUpload bind:files label=\"Attachments\" multiple />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -454,6 +748,20 @@
     "props": "interface InputProps extends Omit<TextInputProps, \"style\"> {\n  label: string;\n  hint?: string;\n  error?: string;\n}",
     "example": "<Input label=\"Client name\" placeholder=\"Harbor Bakery\" hint=\"Shown on the invoice.\" value={client} onChangeText={setClient} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Labeled text field with optional hint and error message. Use v-model.",
+    "file": "vue/src/components/Input.vue",
+    "props": "props: { label: string; hint?: string; error?: string; id?: string }\n\ndefineModel<string | number>();",
+    "example": "<Input v-model=\"name\" label=\"Business name\" hint=\"Shown on invoices.\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Labeled text field with optional hint and error message. Use bind:value.",
+    "file": "svelte/src/components/Input.svelte",
+    "props": "props: Omit<HTMLInputAttributes, \"value\"> & { label: string; hint?: string; error?: string; value?: string | number | null }\n\nbindable: value",
+    "example": "<Input bind:value={name} label=\"Business name\" hint=\"Shown on invoices.\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -474,6 +782,20 @@
     "props": "interface KanbanCard {\n  id: string;\n  title: string;\n  meta?: string;\n}\n\ninterface KanbanColumn {\n  id: string;\n  title: string;\n  cards: KanbanCard[];\n}",
     "example": "<Kanban columns={cols} onMove={move} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Columns of cards. Drag a card to another column, or use its ⋯ menu (\"Move to…\"), which also works with a keyboard or screen reader. Event `move(cardId, toColumn)`. Rich card meta: scoped slot `#meta=\"{ card }\"`.",
+    "file": "vue/src/components/Kanban.vue",
+    "props": "interface KanbanCard { id: string; title: string; meta?: string }\n\ninterface KanbanColumn { id: string; title: string; cards: KanbanCard[] }\n\nprops: { columns: KanbanColumn[] }\n\ndefineEmits<{ move: [cardId: string, toColumn: string] }>();",
+    "example": "<Kanban :columns=\"board\" @move=\"moveCard\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Columns of cards. Drag a card to another column, or use its ⋯ menu (\"Move to…\"), which also works with a keyboard or screen reader. Rich card meta: `meta` snippet gets the card.",
+    "file": "svelte/src/components/Kanban.svelte",
+    "props": "interface KanbanCard { id: string; title: string; meta?: string }\n\ninterface KanbanColumn { id: string; title: string; cards: KanbanCard[] }\n\nprops: { columns: KanbanColumn[]; onMove: (cardId: string, toColumn: string) => void; meta?: Snippet<[KanbanCard]>; class?: string }",
+    "example": "<Kanban columns={board} onMove={moveCard} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -494,6 +816,20 @@
     "props": "interface LineItem {\n  id: string;\n  description: string;\n  quantity: number;\n  /** Price per unit in cents. */\n  unitPrice: number | null;\n}\n\ninterface LineItemsProps {\n  items: LineItem[];\n  onChange: (items: LineItem[]) => void;\n  taxRate?: number;\n  currency?: string;\n  locale?: string;\n}",
     "example": "<LineItems items={items} onChange={setItems} taxRate={tax} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Editable invoice rows (description, quantity, price) with live subtotal, tax and total. v-model is the LineItem[] list; taxRate e.g. 0.08875.",
+    "file": "vue/src/components/LineItems.vue",
+    "props": "props: { taxRate?: number; currency?: string; locale?: string }\n\ndefineModel<LineItem[]>({ required: true });",
+    "example": "<LineItems v-model=\"items\" :tax-rate=\"0.08875\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Editable invoice rows (description, quantity, price) with live subtotal, tax and total. bind:items; taxRate e.g. 0.08875.",
+    "file": "svelte/src/components/LineItems.svelte",
+    "props": "props: { items: LineItem[]; taxRate?: number; currency?: string; locale?: string; class?: string }\n\nbindable: items",
+    "example": "<LineItems bind:items taxRate={0.08875} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -514,6 +850,20 @@
     "props": "interface MenuItem {\n  label: string;\n  onSelect: () => void;\n  tone?: \"default\" | \"danger\";\n  disabled?: boolean;\n}\n\ninterface MenuProps {\n  /** Accessible name of the trigger, e.g. \"Actions for Harbor Bakery\". */\n  label: string;\n  items: MenuItem[];\n  /** Title shown at the top of the sheet. */\n  title?: string;\n  trigger?: ReactNode;\n}",
     "example": "<Menu label={`Actions for ${x.name}`} title={x.name} items={[\n  { label: \"New invoice\", onSelect: () => toast.show({ title: `New invoice for ${x.name}` }) },\n  { label: \"Send reminder\", onSelect: () => toast.show({ title: `Reminder sent to ${x.name}`, description: \"Demo only: nothing was sent.\", tone: \"success\" }) },\n  { label: \"Archive\", tone: \"danger\", onSelect: () => toast.show({ title: `${x.name} archived` }) },\n]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Dropdown of actions (row actions, \"more\" menus). Keyboard: Enter/Space/ArrowDown opens; arrows, Home, End move; Escape closes and returns focus. Slots: `trigger` (defaults to a \"…\" icon), `header` (shown above the items).",
+    "file": "vue/src/components/Menu.vue",
+    "props": "interface MenuItem { label: string; onSelect: () => void; tone?: \"default\" | \"danger\"; disabled?: boolean; separatorBefore?: boolean }\n\nprops: { label: string; items: MenuItem[]; align?: \"start\" | \"end\"; triggerClass?: string }",
+    "example": "<Menu label=\"More actions\" :items=\"[{ label: 'Duplicate', onSelect: () => {} }, { label: 'Delete', tone: 'danger', separatorBefore: true, onSelect: () => {} }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Dropdown of actions (row actions, \"more\" menus). Keyboard: Enter/Space/ArrowDown opens; arrows, Home, End move; Escape closes and returns focus. Snippets: `trigger` (defaults to a \"…\" icon), `header` (shown above the items).",
+    "file": "svelte/src/components/Menu.svelte",
+    "props": "interface MenuItem { label: string; onSelect: () => void; tone?: \"default\" | \"danger\"; disabled?: boolean; separatorBefore?: boolean }\n\nprops: { label: string; items: MenuItem[]; align?: \"start\" | \"end\"; triggerClass?: string; trigger?: Snippet; header?: Snippet }",
+    "example": "<Menu label=\"More actions\" items={[{ label: \"Duplicate\", onSelect: () => {} }, { label: \"Delete\", tone: \"danger\", separatorBefore: true, onSelect: () => {} }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -534,6 +884,20 @@
     "props": "interface MoneyFieldProps extends Omit<TextInputProps, \"style\" | \"value\" | \"onChangeText\" | \"defaultValue\"> {\n  label: string;\n  /** Amount in cents (whole number). null when empty. */\n  value: number | null;\n  onValueChange: (cents: number | null) => void;\n  currency?: string;\n  locale?: string;\n  hint?: string;\n  error?: string;\n}",
     "example": "<MoneyField label=\"Amount\" value={amount} onValueChange={setAmount} hint=\"Tidied when you leave the field.\" error={amount != null && amount <= 0 ? \"Enter an amount above zero.\" : undefined} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Amount field: shows the currency symbol, accepts \"1240\", \"1,240.5\" or \"$1,240\", tidies the number when you leave the field. v-model is the amount in cents (whole number), so there are no rounding errors; null when empty.",
+    "file": "vue/src/components/MoneyField.vue",
+    "props": "props: { label: string; currency?: string; locale?: string; hint?: string; error?: string; id?: string }\n\ndefineModel<number | null>({ default: null });",
+    "example": "<MoneyField v-model=\"price\" label=\"Amount\" hint=\"Stored in cents.\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Amount field: shows the currency symbol, accepts \"1240\", \"1,240.5\" or \"$1,240\", tidies the number when you leave the field. bind:value is the amount in cents (whole number), so there are no rounding errors; null when empty.",
+    "file": "svelte/src/components/MoneyField.svelte",
+    "props": "props: Omit<HTMLInputAttributes, \"value\" | \"type\"> & { label: string; currency?: string; locale?: string; hint?: string; error?: string; value?: number | null }\n\nbindable: value",
+    "example": "<MoneyField bind:value={price} label=\"Amount\" hint=\"Stored in cents.\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -554,6 +918,20 @@
     "props": "interface Notification {\n  id: string;\n  title: string;\n  body?: string;\n  time: string;\n  unread?: boolean;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}",
     "example": "<NotificationList items={notes} onMarkAllRead={() => setNotes((n) => n.map((x) => ({ ...x, unread: false })))} onOpen={(n) => setNotes((a) => a.map((x) => (x.id === n.id ? { ...x, unread: false } : x)))} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Notifications with unread markers and \"Mark all as read\". Unread state is spoken, not just shown as a dot. Events: `open`, `markAllRead`.",
+    "file": "vue/src/components/NotificationList.vue",
+    "props": "interface Notification { id: string; title: string; body?: string; time: string; unread?: boolean; tone?: \"default\" | \"success\" | \"warning\" | \"danger\" }\n\nprops: { items: Notification[]; showMarkAll?: boolean }\n\ndefineEmits<{ open: [n: Notification]; markAllRead: [] }>();",
+    "example": "<NotificationList :items=\"notes\" @mark-all-read=\"notes = notes.map((n) => ({ ...n, unread: false }))\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Notifications with unread markers and \"Mark all as read\". Unread state is spoken, not just shown as a dot.",
+    "file": "svelte/src/components/NotificationList.svelte",
+    "props": "interface Notification { id: string; title: string; body?: string; time: string; unread?: boolean; tone?: \"default\" | \"success\" | \"warning\" | \"danger\" }\n\nprops: { items: Notification[]; onOpen?: (n: Notification) => void; onMarkAllRead?: () => void; class?: string }",
+    "example": "<NotificationList items={notes} onMarkAllRead={() => (notes = notes.map((n) => ({ ...n, unread: false })))} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -574,6 +952,20 @@
     "props": "interface ChecklistTask {\n  id: string;\n  title: string;\n  description?: string;\n  done: boolean;\n  action?: ReactNode;\n}",
     "example": "<OnboardingChecklist tasks={tasks.map((x) => ({ ...x, action: x.done ? undefined : <Button title={x.id === \"t2\" ? \"Connect\" : \"Start\"} size=\"sm\" variant=\"secondary\" onPress={() => setTasks((ts) => ts.map((y) => (y.id === x.id ? { ...y, done: true } : y)))} /> }))} onDismiss={() => toast.show({ title: \"Checklist hidden\" })} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "\"Get started\" checklist with progress. Finished tasks collapse to one line. Per-task actions: scoped slot `#action=\"{ task }\"`. Listen to `@dismiss` to show \"Hide\" once all are done.",
+    "file": "vue/src/components/OnboardingChecklist.vue",
+    "props": "interface ChecklistTask { id: string; title: string; description?: string; done: boolean }\n\nprops: { title?: string; tasks: ChecklistTask[]; dismissible?: boolean }\n\ndefineEmits<{ dismiss: [] }>();",
+    "example": "<OnboardingChecklist :tasks=\"[{ id: 'a', title: 'Add your logo', done: true }, { id: 'b', title: 'Connect payments', description: 'Get paid by card or bank.', done: false }, { id: 'c', title: 'Send your first invoice', done: false }]\">\n  <template #action=\"{ task }\"><Button size=\"sm\" variant=\"secondary\">{{ task.id === 'b' ? 'Connect' : 'Start' }}</Button></template>\n</OnboardingChecklist>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "\"Get started\" checklist with progress. Finished tasks collapse to one line. Per-task actions: `action` snippet gets the task. Pass `onDismiss` to show \"Hide\" once all are done.",
+    "file": "svelte/src/components/OnboardingChecklist.svelte",
+    "props": "interface ChecklistTask { id: string; title: string; description?: string; done: boolean }\n\nprops: { title?: string; tasks: ChecklistTask[]; onDismiss?: () => void; action?: Snippet<[ChecklistTask]>; class?: string }",
+    "example": "<OnboardingChecklist tasks={[{ id: \"a\", title: \"Add your logo\", done: true }, { id: \"b\", title: \"Connect payments\", description: \"Get paid by card or bank.\", done: false }, { id: \"c\", title: \"Send your first invoice\", done: false }]}>\n  {#snippet action(task)}<Button size=\"sm\" variant=\"secondary\">{task.id === \"b\" ? \"Connect\" : \"Start\"}</Button>{/snippet}\n</OnboardingChecklist>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -594,6 +986,20 @@
     "props": "interface PaginationProps {\n  page: number;\n  pageCount: number;\n  onChange: (page: number) => void;\n}",
     "example": "<Pagination page={cur} pageCount={pages} onChange={setPage} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Previous / next and page numbers for long lists. v-model:page is 1-based. Hidden when there is one page.",
+    "file": "vue/src/components/Pagination.vue",
+    "props": "props: { pageCount: number; label?: string }\n\ndefineModel<number>(\"page\", { required: true });",
+    "example": "<Pagination v-model:page=\"page\" class=\"mt-4\" :page-count=\"7\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Previous / next and page numbers for long lists. bind:page is 1-based. Hidden when there is one page.",
+    "file": "svelte/src/components/Pagination.svelte",
+    "props": "props: { pageCount: number; label?: string; page: number; class?: string }\n\nbindable: page",
+    "example": "<Pagination bind:page class=\"mt-4\" pageCount={7} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -614,6 +1020,20 @@
     "props": "interface PasswordInputProps {\n  label: string;\n  value: string;\n  onChange: (v: string) => void;\n  newPassword?: boolean;\n  hint?: string;\n  error?: string;\n}",
     "example": "",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Password field with a Show/Hide button. Use v-model.",
+    "file": "vue/src/components/PasswordInput.vue",
+    "props": "props: { label: string; autocomplete?: \"current-password\" | \"new-password\"; hint?: string; error?: string }\n\ndefineModel<string>({ default: \"\" });",
+    "example": "",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Password field with a Show/Hide button. Use bind:value.",
+    "file": "svelte/src/components/PasswordInput.svelte",
+    "props": "props: { label: string; autocomplete?: \"current-password\" | \"new-password\"; hint?: string; error?: string; value?: string }\n\nbindable: value",
+    "example": "",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -627,6 +1047,20 @@
     "props": "interface PopoverProps {\n  /** Text or content of the button that opens it. */\n  trigger: ReactNode;\n  /** Accessible name of the panel, e.g. \"Filter invoices\". */\n  label: string;\n  /** Panel content; may hold fields and buttons. Receives close(). */\n  children: (close: () => void) => ReactNode;\n  align?: \"start\" | \"end\";\n  className?: string;\n}",
     "example": "<Popover trigger={`Filter${status.length ? ` (${status.length})` : \"\"}`} label=\"Filter invoices\" align=\"end\">\n  {(close) => (\n    <div className=\"grid gap-3\">\n      <p className=\"text-sm font-medium\">Status</p>\n      {[\"Draft\", \"Sent\", \"Overdue\", \"Paid\"].map((x) => (\n        <Checkbox key={x} label={x} checked={status.includes(x)} onChange={(e) => setStatus((s) => (e.target.checked ? [...s, x] : s.filter((y) => y !== x)))} />\n      ))}\n      <div className=\"mt-1 flex justify-end gap-2\">\n        <Button variant=\"ghost\" size=\"sm\" onClick={() => setStatus([])}>Clear</Button>\n        <Button size=\"sm\" onClick={close}>Apply</Button>\n      </div>\n    </div>\n  )}\n</Popover>",
     "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "vue": {
+    "summary": "A small panel attached to a button, for quick filters or settings. Unlike a Menu it can hold any content. Escape or clicking outside closes it and focus goes back to the button. Slots: `trigger` (button content), default (panel; receives `{ close }`).",
+    "file": "vue/src/components/Popover.vue",
+    "props": "props: { label: string; align?: \"start\" | \"end\" }",
+    "example": "<Popover label=\"Filter\"><template #trigger>Filter</template><template #default=\"{ close }\"><Checkbox :model-value=\"true\" label=\"Overdue only\" /><Button class=\"mt-3\" size=\"sm\" @click=\"close\">Apply</Button></template></Popover>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "A small panel attached to a button, for quick filters or settings. Unlike a Menu it can hold any content. Escape or clicking outside closes it and focus goes back to the button. Snippets: `trigger` (button content), children (panel; gets close()).",
+    "file": "svelte/src/components/Popover.svelte",
+    "props": "props: { label: string; align?: \"start\" | \"end\"; trigger: Snippet; children: Snippet<[() => void]>; class?: string }",
+    "example": "<Popover label=\"Filter\">\n  {#snippet trigger()}Filter{/snippet}\n  {#snippet children(close)}<Checkbox checked label=\"Overdue only\" /><Button class=\"mt-3\" size=\"sm\" onclick={close}>Apply</Button>{/snippet}\n</Popover>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -647,6 +1081,20 @@
     "props": "interface Plan {\n  name: string;\n  description: string;\n  monthly: number;\n  yearly?: number;\n  features: string[];\n  featured?: boolean;\n  cta: ReactNode;\n}",
     "example": "<PricingTable yearlyNote=\"−20%\" plans={[\n  { name: \"Starter\", description: \"For freelancers getting going.\", monthly: 0, features: [\"5 invoices a month\", \"Card payments\"], cta: <Button title=\"Start free\" variant=\"secondary\" /> },\n  { name: \"Pro\", description: \"For a growing small business.\", monthly: 19, yearly: 15.2, features: [\"Unlimited invoices\", \"Automatic reminders\", \"Reports\"], featured: true, cta: <Button title=\"Try Pro free\" /> },\n]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Plan cards with a Monthly / Yearly switch. Prices are per month in whole currency units (0 shows \"Free\"). Each plan's button goes in the scoped slot `#cta=\"{ plan }\"`. `yearlyNote` shows next to the switch, e.g. \"Save 20%\".",
+    "file": "vue/src/components/PricingTable.vue",
+    "props": "interface Plan { name: string; description: string; monthly: number; yearly?: number; features: string[]; featured?: boolean }\n\nprops: { plans: Plan[]; currency?: string; locale?: string; yearlyNote?: string }",
+    "example": "<PricingTable class=\"mt-10\" yearly-note=\"Save 20%\" :plans=\"[{ name: 'Starter', description: 'For one person', monthly: 0, features: ['5 invoices a month'] }, { name: 'Pro', description: 'For a small team', monthly: 19, yearly: 15, features: ['Unlimited invoices', 'Reminders'], featured: true }, { name: 'Team', description: 'Up to 10 people', monthly: 49, yearly: 39, features: ['Everything in Pro', 'Roles'] }]\">\n  <template #cta=\"{ plan }\"><Button class=\"w-full\" :variant=\"plan.featured ? 'primary' : 'secondary'\">Choose {{ plan.name }}</Button></template>\n</PricingTable>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Plan cards with a Monthly / Yearly switch. Prices are per month in whole units (0 shows \"Free\"). Each plan's button: `cta` snippet gets the plan.",
+    "file": "svelte/src/components/PricingTable.svelte",
+    "props": "interface Plan { name: string; description: string; monthly: number; yearly?: number; features: string[]; featured?: boolean }\n\nprops: { plans: Plan[]; currency?: string; locale?: string; yearlyNote?: string; cta?: Snippet<[Plan]>; class?: string }",
+    "example": "<PricingTable class=\"mt-10\" yearlyNote=\"Save 20%\" plans={[{ name: \"Starter\", description: \"For one person\", monthly: 0, features: [\"5 invoices a month\"] }, { name: \"Pro\", description: \"For a small team\", monthly: 19, yearly: 15, features: [\"Unlimited invoices\", \"Reminders\"], featured: true }, { name: \"Team\", description: \"Up to 10 people\", monthly: 49, yearly: 39, features: [\"Everything in Pro\", \"Roles\"] }]}>\n  {#snippet cta(plan)}<Button class=\"w-full\" variant={plan.featured ? \"primary\" : \"secondary\"}>Choose {plan.name}</Button>{/snippet}\n</PricingTable>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -667,6 +1115,20 @@
     "props": "interface ProgressProps {\n  label: string;\n  value: number;\n  max?: number;\n  /** Text on the right, e.g. \"$3,400 of $5,000\". Defaults to a percentage. */\n  valueText?: string;\n  tone?: \"accent\" | \"success\" | \"warning\" | \"danger\";\n}",
     "example": "<Progress label=\"Collected\" value={3400} max={5000} valueText=\"$3,400 of $5,000\" tone=\"success\" />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Progress toward a goal or through a task. Leave out `value` for an \"in progress, unknown amount\" bar.",
+    "file": "vue/src/components/Progress.vue",
+    "props": "props: { label: string; value?: number; max?: number; valueText?: string; tone?: \"accent\" | \"success\" | \"warning\" | \"danger\" }",
+    "example": "<Progress class=\"mt-4\" label=\"Paid so far\" :value=\"40\" value-text=\"40%\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Progress toward a goal or through a task. Leave out `value` for an \"in progress, unknown amount\" bar.",
+    "file": "svelte/src/components/Progress.svelte",
+    "props": "props: { label: string; value?: number; max?: number; valueText?: string; tone?: \"accent\" | \"success\" | \"warning\" | \"danger\"; class?: string }",
+    "example": "<Progress class=\"mt-4\" label=\"Paid so far\" value={40} valueText=\"40%\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -687,6 +1149,20 @@
     "props": "interface QuantityInputProps {\n  label: string;\n  value: number;\n  onChange: (value: number) => void;\n  min?: number;\n  max?: number;\n  step?: number;\n  hideLabel?: boolean;\n}",
     "example": "",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "− 1 + control for counts. Typing works too; arrow keys step. `hideLabel` keeps the label for screen readers only. Use v-model.",
+    "file": "vue/src/components/QuantityInput.vue",
+    "props": "props: { label: string; min?: number; max?: number; step?: number; hideLabel?: boolean }\n\ndefineModel<number>({ required: true });",
+    "example": "<QuantityInput v-model=\"qty\" label=\"Quantity\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "− 1 + control for counts. Typing works too; arrow keys step. `hideLabel` keeps the label for screen readers only. Use bind:value.",
+    "file": "svelte/src/components/QuantityInput.svelte",
+    "props": "props: { label: string; min?: number; max?: number; step?: number; hideLabel?: boolean; value: number; class?: string }\n\nbindable: value",
+    "example": "<QuantityInput bind:value={qty} label=\"Quantity\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -720,6 +1196,20 @@
     "props": "interface RadioOption {\n  value: string;\n  label: string;\n  description?: string;\n  disabled?: boolean;\n}\n\ninterface RadioGroupProps {\n  label: string;\n  options: RadioOption[];\n  value: string;\n  onChange: (value: string) => void;\n  /** \"cards\" shows each option as a bordered box. */\n  variant?: \"list\" | \"cards\";\n}",
     "example": "<RadioGroup label=\"How can the client pay?\" variant=\"cards\" value={method} onChange={setMethod} options={[\n  { value: \"card\", label: \"Card\", description: \"2.9% + 30¢ per payment\" },\n  { value: \"bank\", label: \"Bank transfer\", description: \"Free, takes 2–3 days\" },\n  { value: \"check\", label: \"Check\", description: \"Mark as paid by hand\" },\n  { value: \"cash\", label: \"Cash\", description: \"Mark as paid by hand\", disabled: true },\n]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Pick exactly one option. Uses real radio inputs, so arrow keys work. `variant=\"cards\"` shows bordered boxes. Use v-model.",
+    "file": "vue/src/components/RadioGroup.vue",
+    "props": "interface RadioOption { value: string; label: string; description?: string; disabled?: boolean }\n\nprops: { label: string; options: RadioOption[]; variant?: \"list\" | \"cards\"; name?: string }\n\ndefineModel<string>({ required: true });",
+    "example": "<RadioGroup v-model=\"pay\" label=\"Payment method\" variant=\"cards\" :options=\"[{ value: 'card', label: 'Card', description: '2.9% + 30¢' }, { value: 'bank', label: 'Bank transfer', description: 'Free' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Pick exactly one option. Uses real radio inputs, so arrow keys work. `variant=\"cards\"` shows bordered boxes. Use bind:value.",
+    "file": "svelte/src/components/RadioGroup.svelte",
+    "props": "interface RadioOption { value: string; label: string; description?: string; disabled?: boolean }\n\nprops: { label: string; options: RadioOption[]; variant?: \"list\" | \"cards\"; name?: string; value: string; class?: string }\n\nbindable: value",
+    "example": "<RadioGroup bind:value={pay} label=\"Payment method\" variant=\"cards\" options={[{ value: \"card\", label: \"Card\", description: \"2.9% + 30¢\" }, { value: \"bank\", label: \"Bank transfer\", description: \"Free\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -740,6 +1230,20 @@
     "props": "interface SearchFieldProps extends Omit<TextInputProps, \"style\" | \"value\" | \"onChangeText\"> {\n  /** Read by screen readers. */\n  label: string;\n  value: string;\n  onValueChange: (value: string) => void;\n}",
     "example": "<SearchField label=\"Search clients\" placeholder=\"Search clients\" value={q} onValueChange={(v) => { setQ(v); setPage(1); }} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Search box with an icon and a clear button. Escape also clears it. `label` is read by screen readers; shown if `showLabel`. Use v-model.",
+    "file": "vue/src/components/SearchField.vue",
+    "props": "props: { label: string; showLabel?: boolean; placeholder?: string; id?: string }\n\ndefineModel<string>({ default: \"\" });",
+    "example": "<SearchField v-model=\"q\" label=\"Search invoices\" show-label />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Search box with an icon and a clear button. Escape also clears it. `label` is read by screen readers; shown if `showLabel`. Use bind:value.",
+    "file": "svelte/src/components/SearchField.svelte",
+    "props": "props: Omit<HTMLInputAttributes, \"value\" | \"type\"> & { label: string; showLabel?: boolean; value?: string }\n\nbindable: value",
+    "example": "<SearchField bind:value={q} label=\"Search invoices\" showLabel />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -760,6 +1264,20 @@
     "props": "interface SegmentedControlProps {\n  label: string;\n  options: { value: string; label: string }[];\n  value: string;\n  onChange: (value: string) => void;\n}",
     "example": "<SegmentedControl label=\"Time range\" value={range} onChange={setRange} options={[{ value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }, { value: \"year\", label: \"Year\" }]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "2–5 mutually exclusive choices shown side by side, e.g. Week / Month / Year. Arrow keys move. Use v-model.",
+    "file": "vue/src/components/SegmentedControl.vue",
+    "props": "props: { label: string; options: { value: string; label: string }[]; size?: \"sm\" | \"md\" }\n\ndefineModel<string>({ required: true });",
+    "example": "<SegmentedControl v-model=\"seg\" label=\"Range\" :options=\"[{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }, { value: 'year', label: 'Year' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "2–5 mutually exclusive choices shown side by side, e.g. Week / Month / Year. Arrow keys move. Use bind:value.",
+    "file": "svelte/src/components/SegmentedControl.svelte",
+    "props": "props: { label: string; options: { value: string; label: string }[]; size?: \"sm\" | \"md\"; value: string; class?: string }\n\nbindable: value",
+    "example": "<SegmentedControl bind:value={seg} label=\"Range\" options={[{ value: \"week\", label: \"Week\" }, { value: \"month\", label: \"Month\" }, { value: \"year\", label: \"Year\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -780,6 +1298,20 @@
     "props": "interface SelectOption {\n  value: string;\n  label: string;\n}\n\ninterface SelectProps {\n  label: string;\n  options: SelectOption[];\n  value?: string;\n  onChange?: (value: string) => void;\n  placeholder?: string;\n}",
     "example": "<Select label=\"Payment terms\" value={terms} onChange={setTerms} options={[{ value: \"0\", label: \"Due on receipt\" }, { value: \"15\", label: \"Net 15 (due in 15 days)\" }, { value: \"30\", label: \"Net 30 (due in 30 days)\" }]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Native select (best accessibility and mobile behavior) styled to match Input. Use v-model.",
+    "file": "vue/src/components/Select.vue",
+    "props": "interface SelectOption { value: string; label: string }\n\nprops: { label: string; options: SelectOption[]; placeholder?: string; hint?: string; id?: string }\n\ndefineModel<string>();",
+    "example": "<Select v-model=\"terms\" label=\"Payment terms\" :options=\"[{ value: 'net15', label: 'Net 15' }, { value: 'net30', label: 'Net 30' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Native select (best accessibility and mobile behavior) styled to match Input. Use bind:value.",
+    "file": "svelte/src/components/Select.svelte",
+    "props": "interface SelectOption { value: string; label: string }\n\nprops: Omit<HTMLSelectAttributes, \"value\"> & { label: string; options: SelectOption[]; placeholder?: string; hint?: string; value?: string }\n\nbindable: value",
+    "example": "<Select bind:value={terms} label=\"Payment terms\" options={[{ value: \"net15\", label: \"Net 15\" }, { value: \"net30\", label: \"Net 30\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -793,6 +1325,20 @@
     "props": "interface SettingsSectionProps {\n  title: string;\n  description?: string;\n  children: ReactNode;\n  /** e.g. a Save button, shown at the bottom right of the section. */\n  footer?: ReactNode;\n  /** \"danger\" outlines the section in red, for Delete account and similar. */\n  tone?: \"default\" | \"danger\";\n  className?: string;\n}",
     "example": "<SettingsPage title=\"Settings\">\n  <SettingsSection title=\"Business details\" description=\"Shown on every invoice you send.\" footer={<Button size=\"sm\" onClick={() => toast.show({ title: \"Saved\", tone: \"success\" })}>Save</Button>}>\n    <Input label=\"Business name\" defaultValue=\"Harbor Bakery LLC\" />\n    <Input label=\"Invoice email\" type=\"email\" defaultValue=\"billing@harborbakery.com\" />\n  </SettingsSection>\n  <SettingsSection title=\"Reminders\" description=\"Nudge clients automatically.\">\n    <Switch label=\"Send automatic reminders\" checked onChange={() => {}} />\n  </SettingsSection>\n  <SettingsSection title=\"Delete account\" description=\"This removes all invoices and clients. It can't be undone.\" tone=\"danger\">\n    <div><Button variant=\"danger\" size=\"sm\" onClick={() => toast.show({ title: \"Demo only: nothing was deleted.\" })}>Delete account</Button></div>\n  </SettingsSection>\n</SettingsPage>",
     "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "vue": {
+    "summary": "Page wrapper that draws a line between SettingsSections.",
+    "file": "vue/src/components/SettingsPage.vue",
+    "props": "props: { title: string }",
+    "example": "<SettingsPage class=\"mt-10\" title=\"Settings\">\n  <SettingsSection title=\"Business\" description=\"Shown on every invoice.\"><Input v-model=\"name\" label=\"Name\" /><template #footer><Button>Save</Button></template></SettingsSection>\n  <SettingsSection title=\"Delete account\" description=\"This can't be undone.\" tone=\"danger\"><p class=\"text-base text-muted\">All invoices and clients are removed.</p><template #footer><Button variant=\"danger\">Delete account</Button></template></SettingsSection>\n</SettingsPage>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Page wrapper that draws a line between SettingsSections.",
+    "file": "svelte/src/components/SettingsPage.svelte",
+    "props": "props: { title: string; children?: Snippet; class?: string }",
+    "example": "<SettingsPage class=\"mt-10\" title=\"Settings\">\n  <SettingsSection title=\"Business\" description=\"Shown on every invoice.\"><Input bind:value={name} label=\"Name\" />{#snippet footer()}<Button>Save</Button>{/snippet}</SettingsSection>\n  <SettingsSection title=\"Delete account\" description=\"This can't be undone.\" tone=\"danger\"><p class=\"text-base text-muted\">All invoices and clients are removed.</p>{#snippet footer()}<Button variant=\"danger\">Delete account</Button>{/snippet}</SettingsSection>\n</SettingsPage>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -824,8 +1370,22 @@
     "summary": "A titled group of SettingsRows with an optional note underneath.",
     "file": "mobile/src/components/SettingsSection.tsx",
     "props": "interface SettingsRowProps {\n  label: string;\n  /** Current value shown on the right, e.g. \"Net 15\". */\n  value?: string;\n  onPress?: () => void;\n  /** Replaces the value/chevron, e.g. a Switch. */\n  control?: ReactNode;\n  tone?: \"default\" | \"danger\";\n}",
-    "example": "<SettingsSection title=\"Business\" footer=\"Shown on every invoice you send.\">\n  <SettingsRow label=\"Business name\" value=\"Harbor Bakery LLC\" onPress={() => toast.show({ title: \"Edit business name\" })} />\n  <SettingsRow label=\"Payment terms\" value=\"Net 15\" onPress={() => toast.show({ title: \"Edit payment terms\" })} />\n  <SettingsRow label=\"Automatic reminders\" control={<Switch label=\"Automatic reminders\" checked={remind} onChange={setRemind} />} />\n</SettingsSection>",
+    "example": "<SettingsSection title=\"Business\" footer=\"Shown on every invoice you send.\">\n  <SettingsRow label=\"Business name\" value=\"Harbor Bakery LLC\" onPress={() => toast.show({ title: \"Edit business name\" })} />\n  <SettingsRow label=\"Payment terms\" value=\"Net 15\" onPress={() => toast.show({ title: \"Edit payment terms\" })} />\n  <SettingsRow label=\"Automatic reminders\" control={<Switch hideLabel label=\"Automatic reminders\" checked={remind} onChange={setRemind} />} />\n</SettingsSection>",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "One block of a settings page: title and explanation on the left, fields on the right. On phones the two columns stack. Slots: default (fields), `footer` (e.g. a Save button). `tone=\"danger\"` outlines it in red, for Delete account.",
+    "file": "vue/src/components/SettingsSection.vue",
+    "props": "props: { title: string; description?: string; tone?: \"default\" | \"danger\" }",
+    "example": "<SettingsSection title=\"Business\" description=\"Shown on every invoice.\"><Input v-model=\"name\" label=\"Name\" /><template #footer><Button>Save</Button></template></SettingsSection>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "One block of a settings page: title and explanation on the left, fields on the right. On phones the two columns stack. Snippets: children (fields), `footer` (e.g. a Save button). `tone=\"danger\"` outlines it in red, for Delete account.",
+    "file": "svelte/src/components/SettingsSection.svelte",
+    "props": "props: { title: string; description?: string; tone?: \"default\" | \"danger\"; children?: Snippet; footer?: Snippet; class?: string }",
+    "example": "<SettingsSection title=\"Business\" description=\"Shown on every invoice.\"><Input bind:value={name} label=\"Name\" />{#snippet footer()}<Button>Save</Button>{/snippet}</SettingsSection>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -852,6 +1412,20 @@
     "props": "interface SidebarItem {\n  label: string;\n  href: string;\n  icon?: ReactNode;\n  /** Small count, e.g. overdue invoices. */\n  badge?: string | number;\n}\n\ninterface SidebarProps {\n  items: SidebarItem[];\n  /** href of the current page. */\n  current: string;\n  /** Logo or app name at the top. */\n  brand?: ReactNode;\n  footer?: ReactNode;\n  label?: string;\n  onNavigate?: (href: string, e: React.MouseEvent) => void;\n  className?: string;\n}",
     "example": "<Sidebar\n  items={NAV}\n  current={nav}\n  onNavigate={(h, e) => { e.preventDefault(); setNav(h); }}\n  brand={<span className=\"font-heading text-md font-semibold\">Frogicornz</span>}\n  footer={<span className=\"text-sm text-muted\">Harbor Bakery LLC</span>}\n/>",
     "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "vue": {
+    "summary": "App navigation down the left side. On narrow screens it becomes a scrolling row of links. Slots: `brand`, `footer`, `icon` (scoped: `{ item }`). Event `navigate(href, event)` lets a router take over (call event.preventDefault()).",
+    "file": "vue/src/components/Sidebar.vue",
+    "props": "interface SidebarItem { label: string; href: string; badge?: string | number }\n\nprops: { items: SidebarItem[]; current: string; label?: string }\n\ndefineEmits<{ navigate: [href: string, e: MouseEvent] }>();",
+    "example": "<Sidebar class=\"rounded-card border\" :items=\"[{ label: 'Dashboard', href: '#d' }, { label: 'Invoices', href: '#i', badge: 3 }, { label: 'Clients', href: '#c' }]\" current=\"#i\" @navigate=\"(_h: string, e: MouseEvent) => e.preventDefault()\">\n  <template #brand><span class=\"font-heading text-md font-semibold\">Ledgerly</span></template>\n</Sidebar>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "App navigation down the left side. On narrow screens it becomes a scrolling row of links. Snippets: `brand`, `footer`, `icon` (gets the item). `onNavigate(href, event)` lets a router take over (call event.preventDefault()).",
+    "file": "svelte/src/components/Sidebar.svelte",
+    "props": "interface SidebarItem { label: string; href: string; badge?: string | number }\n\nprops: { items: SidebarItem[]; current: string; label?: string; onNavigate?: (href: string, e: MouseEvent) => void; brand?: Snippet; footer?: Snippet; icon?: Snippet<[SidebarItem]>; class?: string }",
+    "example": "<Sidebar class=\"rounded-card border\" items={[{ label: \"Dashboard\", href: \"#d\" }, { label: \"Invoices\", href: \"#i\", badge: 3 }, { label: \"Clients\", href: \"#c\" }]} current=\"#i\" onNavigate={(_h, e) => e.preventDefault()}>\n  {#snippet brand()}<span class=\"font-heading text-md font-semibold\">Ledgerly</span>{/snippet}\n</Sidebar>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -872,6 +1446,20 @@
     "props": "interface SkeletonProps {\n  width?: DimensionValue;\n  height?: number;\n  circle?: boolean;\n}",
     "example": "",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "A grey placeholder shape shown while content loads. Pulses unless the user prefers reduced motion. Size it with class.",
+    "file": "vue/src/components/Skeleton.vue",
+    "props": "props: { circle?: boolean }",
+    "example": "<Skeleton circle class=\"h-10 w-10\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "A grey placeholder shape shown while content loads. Pulses unless the user prefers reduced motion. Size it with class.",
+    "file": "svelte/src/components/Skeleton.svelte",
+    "props": "props: { circle?: boolean; class?: string }",
+    "example": "<Skeleton circle class=\"h-10 w-10\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -892,6 +1480,20 @@
     "props": "interface SkeletonProps {\n  width?: DimensionValue;\n  height?: number;\n  circle?: boolean;\n}",
     "example": "<SkeletonList rows={3} label=\"Loading invoices\" />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Ready-made loading placeholder for a list of rows. Announces \"Loading\" to screen readers.",
+    "file": "vue/src/components/SkeletonList.vue",
+    "props": "props: { rows?: number; label?: string }",
+    "example": "<SkeletonList class=\"mt-4\" :rows=\"3\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Ready-made loading placeholder for a list of rows. Announces \"Loading\" to screen readers.",
+    "file": "svelte/src/components/SkeletonList.svelte",
+    "props": "props: { rows?: number; label?: string; class?: string }",
+    "example": "<SkeletonList class=\"mt-4\" rows={3} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -912,6 +1514,20 @@
     "props": "interface StatCardProps {\n  label: string;\n  value: string;\n  change?: { value: string; direction: \"up\" | \"down\"; good?: boolean };\n  description?: string;\n}",
     "example": "<StatCard label=\"Unpaid\" value=\"$12,400\" change={{ value: \"8%\", direction: \"down\", good: true }} description=\"vs. Nov\" />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "A headline number with an optional change from the last period, e.g. change = { value: \"+12%\", direction: \"up\", good: true }.",
+    "file": "vue/src/components/StatCard.vue",
+    "props": "props: { label: string; value: string; change?: { value: string; direction: \"up\" | \"down\"; good?: boolean }; description?: string }",
+    "example": "<StatCard label=\"Unpaid\" value=\"$12,400.00\" :change=\"{ value: '8%', direction: 'down', good: true }\" description=\"vs. last month\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "A headline number with an optional change from the last period, e.g. change = { value: \"+12%\", direction: \"up\", good: true }.",
+    "file": "svelte/src/components/StatCard.svelte",
+    "props": "props: { label: string; value: string; change?: { value: string; direction: \"up\" | \"down\"; good?: boolean }; description?: string; class?: string }",
+    "example": "<StatCard label=\"Unpaid\" value=\"$12,400.00\" change={{ value: \"8%\", direction: \"down\", good: true }} description=\"vs. last month\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -932,6 +1548,20 @@
     "props": "",
     "example": "<Steps steps={steps} current={step} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Shows progress through a multi-step flow: 1 Details → 2 Items → 3 Send. `current` is 0-based.",
+    "file": "vue/src/components/Steps.vue",
+    "props": "props: { steps: string[]; current: number; label?: string }",
+    "example": "<Steps :steps=\"['Details', 'Items', 'Send']\" :current=\"1\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Shows progress through a multi-step flow: 1 Details → 2 Items → 3 Send. `current` is 0-based.",
+    "file": "svelte/src/components/Steps.svelte",
+    "props": "props: { steps: string[]; current: number; label?: string; class?: string }",
+    "example": "<Steps steps={[\"Details\", \"Items\", \"Send\"]} current={1} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -949,9 +1579,23 @@
    "native": {
     "summary": "On/off setting that takes effect right away. Uses the phone's own switch, themed. The whole row is tappable.",
     "file": "mobile/src/components/Switch.tsx",
-    "props": "interface SwitchProps {\n  label: string;\n  description?: string;\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n  disabled?: boolean;\n}",
+    "props": "interface SwitchProps {\n  label: string;\n  description?: string;\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n  disabled?: boolean;\n  /** Hide the visible label (e.g. inside a SettingsRow that already shows it). It is still read aloud. */\n  hideLabel?: boolean;\n}",
     "example": "<Switch label=\"Automatic reminders\" description=\"Email clients when an invoice is 3 days late.\" checked={auto} onChange={setAuto} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "On/off setting that takes effect right away. For choices saved with a form, use Checkbox. Use v-model.",
+    "file": "vue/src/components/Switch.vue",
+    "props": "props: { label: string; description?: string; disabled?: boolean }\n\ndefineModel<boolean>({ required: true });",
+    "example": "<Switch v-model=\"auto\" label=\"Automatic reminders\" description=\"3 days after the due date.\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "On/off setting that takes effect right away. For choices saved with a form, use Checkbox. Use bind:checked.",
+    "file": "svelte/src/components/Switch.svelte",
+    "props": "props: { label: string; description?: string; disabled?: boolean; checked?: boolean; class?: string }\n\nbindable: checked",
+    "example": "<Switch bind:checked={auto} label=\"Automatic reminders\" description=\"3 days after the due date.\" />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -985,6 +1629,20 @@
     "props": "interface TableRow {\n  id: string;\n  title: string;\n  subtitle?: string;\n  value?: string;\n  trailing?: ReactNode;\n}\n\ninterface TableProps {\n  rows: TableRow[];\n  onPressRow?: (id: string) => void;\n  emptyText?: string;\n}",
     "example": "<Table rows={rows.map((r) => ({ ...r, trailing: <Badge label={r.status[0]} tone={r.status[1]} /> }))} onPressRow={() => {}} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Data table. Scrolls sideways on small screens instead of squashing columns. Custom cells: a scoped slot per column key, e.g. `<template #cell-status=\"{ row }\"><Badge>…</Badge></template>`. `rowKey` identifies a row; the first column becomes the row header for screen readers.",
+    "file": "vue/src/components/Table.vue",
+    "props": "interface Column { key: string; header: string; align?: \"left\" | \"right\"; width?: string }\n\nprops: { columns: Column[]; rows: Row[]; rowKey: keyof Row; caption?: string; emptyText?: string }",
+    "example": "<Table :columns=\"cols\" :rows=\"invoices\" row-key=\"id\" caption=\"Invoices\">\n  <template #cell-amount=\"{ row }\">{{ usd(row.amount) }}</template>\n  <template #cell-status=\"{ row }\"><Badge :tone=\"tone[row.status]\">{{ row.status }}</Badge></template>\n</Table>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Data table. Scrolls sideways on small screens instead of squashing columns. Custom cells: pass `cells={{ status: statusCell }}`, where statusCell is a snippet taking the row. Other columns show the raw value. `rowKey` identifies a row; the first column becomes the row header for screen readers.",
+    "file": "svelte/src/components/Table.svelte",
+    "props": "interface Column { key: string; header: string; align?: \"left\" | \"right\"; width?: string }\n\nprops: { columns: Column[]; rows: Row[]; rowKey: keyof Row; caption?: string; emptyText?: string; cells?: Partial<Record<string, Snippet<[Row]>>>; class?: string }",
+    "example": "<Table columns={cols} rows={invoices} rowKey=\"id\" caption=\"Invoices\" cells={{ amount: amountCell, status: statusCell }} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -1005,6 +1663,20 @@
     "props": "interface TabItem {\n  id: string;\n  label: string;\n  content: ReactNode;\n}\n\ninterface TabsProps {\n  items: TabItem[];\n  defaultValue?: string;\n  value?: string;\n  onChange?: (id: string) => void;\n}",
     "example": "<Tabs items={[\n  { id: \"all\", label: \"All\", content: <Table rows={rows.map((r) => ({ ...r, trailing: <Badge label={r.status[0]} tone={r.status[1]} /> }))} onPressRow={() => {}} /> },\n  { id: \"open\", label: \"Open\", content: <Text style={{ color: c.muted }}>2 open</Text> },\n  { id: \"paid\", label: \"Paid\", content: <Text style={{ color: c.muted }}>1 paid</Text> },\n]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Accessible tabs: arrow keys move between tabs, Home/End jump to the ends. Put each panel in a slot named after its tab id: `<template #overview>…</template>`. Optional v-model for the active id.",
+    "file": "vue/src/components/Tabs.vue",
+    "props": "interface TabItem { id: string; label: string }\n\nprops: { items: TabItem[]; label: string; defaultValue?: string }\n\ndefineModel<string>();",
+    "example": "<Tabs v-model=\"tab\" label=\"Invoice filter\" :items=\"[{ id: 'all', label: 'All' }, { id: 'open', label: 'Open' }]\">\n  <template #all>\n    <Table :columns=\"cols\" :rows=\"invoices\" row-key=\"id\" caption=\"Invoices\">\n      <template #cell-amount=\"{ row }\">{{ usd(row.amount) }}</template>\n      <template #cell-status=\"{ row }\"><Badge :tone=\"tone[row.status]\">{{ row.status }}</Badge></template>\n    </Table>\n  </template>\n  <template #open><EmptyState title=\"No open invoices\" description=\"Everything is paid up.\"><template #action><Button variant=\"secondary\">New invoice</Button></template></EmptyState></template>\n</Tabs>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Accessible tabs: arrow keys move between tabs, Home/End jump to the ends. `panel` snippet gets the tab id: {#snippet panel(id)}{#if id === \"overview\"}…{/if}{/snippet}. Optional bind:value for the active id.",
+    "file": "svelte/src/components/Tabs.svelte",
+    "props": "interface TabItem { id: string; label: string }\n\nprops: { items: TabItem[]; label: string; value?: string; panel: Snippet<[string]>; class?: string }\n\nbindable: value",
+    "example": "<Tabs bind:value={tab} label=\"Invoice filter\" items={[{ id: \"all\", label: \"All\" }, { id: \"open\", label: \"Open\" }]}>\n  {#snippet panel(id)}\n    {#if id === \"all\"}\n      <Table columns={cols} rows={invoices} rowKey=\"id\" caption=\"Invoices\" cells={{ amount: amountCell, status: statusCell }} />\n    {:else}\n      <EmptyState title=\"No open invoices\" description=\"Everything is paid up.\">{#snippet action()}<Button variant=\"secondary\">New invoice</Button>{/snippet}</EmptyState>\n    {/if}\n  {/snippet}\n</Tabs>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -1025,6 +1697,20 @@
     "props": "interface TagInputProps {\n  label: string;\n  tags: string[];\n  onChange: (tags: string[]) => void;\n  suggestions?: string[];\n  max?: number;\n  placeholder?: string;\n}",
     "example": "<TagInput label=\"Tags\" tags={tags} onChange={setTags} suggestions={[\"Catering\", \"Recurring\", \"Rush\"]} max={5} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Type and press Enter (or comma) to add a tag; Backspace in an empty box removes the last one. v-model is the string[] of tags.",
+    "file": "vue/src/components/TagInput.vue",
+    "props": "props: { label: string; placeholder?: string; suggestions?: string[]; max?: number; hint?: string }\n\ndefineModel<string[]>({ default: () => [] });",
+    "example": "<TagInput v-model=\"tags\" label=\"Tags\" :suggestions=\"['catering', 'retail']\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Type and press Enter (or comma) to add a tag; Backspace in an empty box removes the last one. bind:tags.",
+    "file": "svelte/src/components/TagInput.svelte",
+    "props": "props: { label: string; placeholder?: string; suggestions?: string[]; max?: number; hint?: string; tags?: string[]; class?: string }\n\nbindable: tags",
+    "example": "<TagInput bind:tags label=\"Tags\" suggestions={[\"catering\", \"retail\"]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -1045,6 +1731,20 @@
     "props": "interface TextareaProps extends Omit<TextInputProps, \"style\" | \"multiline\"> {\n  label: string;\n  hint?: string;\n  error?: string;\n  /** Shows \"120 / 500\" and stops typing at the limit. */\n  maxLength?: number;\n  minLines?: number;\n}",
     "example": "<Textarea label=\"Notes for the client\" placeholder=\"Thanks for your business!\" maxLength={280} minLines={3} hint=\"Printed at the bottom of the invoice.\" />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Multi-line text field, e.g. invoice notes. `maxLength` shows \"120 / 500\" and stops typing at the limit. Use v-model.",
+    "file": "vue/src/components/Textarea.vue",
+    "props": "props: { label: string; hint?: string; error?: string; maxLength?: number; rows?: number; id?: string }\n\ndefineModel<string>({ default: \"\" });",
+    "example": "<Textarea v-model=\"note\" label=\"Note to client\" :max-length=\"200\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Multi-line text field, e.g. invoice notes. `maxLength` shows \"120 / 500\" and stops typing at the limit. Use bind:value.",
+    "file": "svelte/src/components/Textarea.svelte",
+    "props": "props: Omit<HTMLTextareaAttributes, \"value\"> & { label: string; hint?: string; error?: string; maxLength?: number; rows?: number; value?: string }\n\nbindable: value",
+    "example": "<Textarea bind:value={note} label=\"Note to client\" maxLength={200} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -1065,6 +1765,20 @@
     "props": "interface TimelineEvent {\n  title: string;\n  time: string;\n  detail?: string;\n  tone?: \"default\" | \"success\" | \"warning\" | \"danger\";\n}",
     "example": "<Timeline events={[\n  { title: \"Created\", time: \"Dec 12, 9:04 AM\" },\n  { title: \"Sent to Harbor Bakery\", time: \"Dec 12, 9:05 AM\", detail: \"by email\" },\n  { title: \"Viewed\", time: \"Dec 13, 6:41 PM\", detail: \"2 times\" },\n  { title: \"Reminder sent\", time: \"Dec 20, 9:00 AM\", tone: \"warning\", detail: \"automatic\" },\n  { title: \"Paid $1,240.00\", time: \"Dec 21, 11:18 AM\", tone: \"success\", detail: \"card\" },\n]} />",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Activity history, newest last: Created → Sent → Viewed → Paid.",
+    "file": "vue/src/components/Timeline.vue",
+    "props": "interface TimelineEvent { title: string; time: string; datetime?: string; detail?: string; tone?: \"default\" | \"success\" | \"warning\" | \"danger\" }\n\nprops: { events: TimelineEvent[]; label?: string }",
+    "example": "<Timeline class=\"mt-4\" :events=\"[{ title: 'Created', time: 'Dec 8, 9:12 AM' }, { title: 'Sent', time: 'Dec 8, 9:15 AM', tone: 'success' }, { title: 'Viewed', time: 'Dec 9, 4:40 PM', detail: 'by orders@harbor.co' }]\" />",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Activity history, newest last: Created → Sent → Viewed → Paid.",
+    "file": "svelte/src/components/Timeline.svelte",
+    "props": "interface TimelineEvent { title: string; time: string; datetime?: string; detail?: string; tone?: \"default\" | \"success\" | \"warning\" | \"danger\" }\n\nprops: { events: TimelineEvent[]; label?: string; class?: string }",
+    "example": "<Timeline class=\"mt-4\" events={[{ title: \"Created\", time: \"Dec 8, 9:12 AM\" }, { title: \"Sent\", time: \"Dec 8, 9:15 AM\", tone: \"success\" }, { title: \"Viewed\", time: \"Dec 9, 4:40 PM\", detail: \"by orders@harbor.co\" }]} />",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -1085,6 +1799,20 @@
     "props": "type ToastTone = \"neutral\" | \"success\" | \"danger\";",
     "example": "<ToastProvider>\n  {screen === 5 ? <AccountScreen /> : screen === 4 ? <BillingScreen /> : screen === 3 ? <EditorScreen /> : screen === 2 ? <ClientsScreen /> : <Screen startDialog={dialog} startToast={toast} />}\n</ToastProvider>",
     "importFrom": "./frogicornz (copy mobile/src into your app)"
+   },
+   "vue": {
+    "summary": "Wrap your app once. Toasts are announced politely to screen readers. Children call useToast().",
+    "file": "vue/src/components/ToastProvider.vue",
+    "props": "",
+    "example": "<ToastProvider>\n  <div class=\"mx-auto max-w-6xl px-4 py-10 sm:px-6\">\n    <header class=\"flex flex-wrap items-center justify-between gap-4\">\n      <div>\n        <Breadcrumbs :items=\"[{ label: 'Kit', href: '#' }, { label: 'Vue 3' }]\" />\n        <h1 class=\"mt-2 font-heading text-2xl font-semibold tracking-tight\">Frogicornz for Vue</h1>\n        <p class=\"mt-1 text-base text-muted\">All 50 components, same tokens and look as the React kit.</p>\n      </div>\n      <div class=\"flex items-center gap-2\">\n        <Button variant=\"secondary\" @click=\"cmd = true\">Search ⌘K</Button>\n        <AccountMenu name=\"Ian Spiri\" email=\"hello@frogicornz.com\" :items=\"[{ label: 'Settings', onSelect: () => {} }]\" @sign-out=\"() => {}\" />\n      </div>\n    </header>\n\n    <div class=\"mt-8 grid gap-4 sm:grid-cols-3\">\n      <StatCard label=\"Unpaid\" value=\"$12,400.00\" :change=\"{ value: '8%', direction: 'down', good: true }\" description=\"vs. last month\" />\n      <StatCard label=\"Paid this month\" value=\"$31,950.00\" :change=\"{ value: '12%', direction: 'up' }\" description=\"vs. last month\" />\n      <StatCard label=\"Overdue\" value=\"3\" :change=\"{ value: '1', direction: 'up', good: false }\" description=\"since last week\" />\n  …",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Wrap your app once. Toasts are announced politely to screen readers. Children call useToast().",
+    "file": "svelte/src/components/ToastProvider.svelte",
+    "props": "props: { children?: Snippet }",
+    "example": "<ToastProvider>\n  <div class=\"mx-auto max-w-6xl px-4 py-10 sm:px-6\">\n    <header class=\"flex flex-wrap items-center justify-between gap-4\">\n      <div>\n        <Breadcrumbs items={[{ label: \"Kit\", href: \"#\" }, { label: \"Svelte 5\" }]} />\n        <h1 class=\"mt-2 font-heading text-2xl font-semibold tracking-tight\">Frogicornz for Svelte</h1>\n        <p class=\"mt-1 text-base text-muted\">All 50 components, same tokens and look as the React kit.</p>\n      </div>\n      <div class=\"flex items-center gap-2\">\n        <Button variant=\"secondary\" onclick={() => (cmd = true)}>Search ⌘K</Button>\n        <AccountMenu name=\"Ian Spiri\" email=\"hello@frogicornz.com\" items={[{ label: \"Settings\", onSelect: () => {} }]} onSignOut={() => {}} />\n      </div>\n    </header>\n\n    <div class=\"mt-8 grid gap-4 sm:grid-cols-3\">\n      <StatCard label=\"Unpaid\" value=\"$12,400.00\" change={{ value: \"8%\", direction: \"down\", good: true }} description=\"vs. last month\" />\n      <StatCard label=\"Paid this month\" value=\"$31,950.00\" change={{ value: \"12%\", direction: \"up\" }} description=\"vs. last month\" />\n      <StatCard label=\"Overdue\" value=\"3\" change={{ value: \"1\", direction: \"up\", good: false }} description=\"since last week\" />\n  …",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
@@ -1095,9 +1823,23 @@
    "web": {
     "summary": "Shows on hover and on keyboard focus; Escape hides it. Phones get it on long-press focus only, so keep it optional info.",
     "file": "web/src/components/Tooltip.tsx",
-    "props": "interface TooltipProps {\n  /** Short extra info. Never put essential info only in a tooltip. */\n  content: string;\n  /** One focusable element, e.g. a Button or an icon button. */\n  children: ReactElement;\n  side?: \"top\" | \"bottom\";\n  className?: string;\n}",
+    "props": "interface TooltipProps {\n  /** Short extra info. Never put essential info only in a tooltip. */\n  content: string;\n  /** One focusable element, e.g. a Button or an icon button. */\n  children: ReactElement<{ \"aria-describedby\"?: string }>;\n  side?: \"top\" | \"bottom\";\n  className?: string;\n}",
     "example": "<Tooltip content=\"Added each month an invoice stays unpaid.\">\n  <button type=\"button\" aria-label=\"About late fees\" className=\"inline-flex h-6 w-6 items-center justify-center rounded-full border border-border text-xs font-semibold text-muted hover:text-text focus-visible:ring-2 focus-visible:ring-accent outline-none\">i</button>\n</Tooltip>",
     "importFrom": "./components (copy web/src/components into your app)"
+   },
+   "vue": {
+    "summary": "Short extra info on hover and keyboard focus; Escape hides it. Never put essential info only in a tooltip. The default slot is one focusable element (e.g. a Button); it gets aria-describedby automatically.",
+    "file": "vue/src/components/Tooltip.vue",
+    "props": "props: { content: string; side?: \"top\" | \"bottom\" }",
+    "example": "<Tooltip content=\"Copies the payment link\"><Button variant=\"secondary\" size=\"sm\">Copy link</Button></Tooltip>",
+    "importFrom": "./components/fz (copy vue/src/components into your app)"
+   },
+   "svelte": {
+    "summary": "Short extra info on hover and keyboard focus; Escape hides it. Never put essential info only in a tooltip. Children are one focusable element (e.g. a Button); it gets aria-describedby automatically.",
+    "file": "svelte/src/components/Tooltip.svelte",
+    "props": "props: { content: string; side?: \"top\" | \"bottom\"; children: Snippet }",
+    "example": "<Tooltip content=\"Copies the payment link\"><Button variant=\"secondary\" size=\"sm\">Copy link</Button></Tooltip>",
+    "importFrom": "$lib/fz (copy svelte/src/components into your app)"
    }
   }
  },
